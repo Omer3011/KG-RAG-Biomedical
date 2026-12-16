@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+gpt_config.env
+cache/
+.DS_Store
+.pytest_cache/
+notes/
+cachegpt/
+report/report_filled.md

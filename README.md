@@ -1,152 +1,123 @@
-## Instructions for the Assignment
+# KG-RAG++: Knowledge-Graph RAG for Biomedical Question Answering
 
-**1. Set up the environment following Steps 1-4 in the original README.**
+Reproduction and extension of **KG-RAG** ([Soman et al., 2024](https://arxiv.org/abs/2311.17330)) on the
+[BiomixQA](https://huggingface.co/datasets/kg-rag/BiomixQA) multiple-choice benchmark with Google Gemini, done for the
+ELL881/AIL821 *Large Language Models* course at IIT Delhi (Sem-I 2024-25).
 
-**2. Update your Google API key in `gpt_config.env`.**
+KG-RAG answers biomedical questions by pulling facts from the SPOKE knowledge graph (27M nodes, 53M edges) into the
+LLM prompt. This project:
 
-**3. Replicate KG-RAG with gemini-1.5-flash via `sh run_gemini.sh`.**
+1. **Re-implements the KG-RAG pipeline** as a small, tested Python package that replaces the 2023-era
+   LangChain/Chroma stack and caches embeddings and LLM responses, so the full 306-question benchmark reruns on a
+   laptop CPU.
+2. **Implements three context post-processing strategies**: JSON-structured context, a prior-knowledge suffix, and the
+   two combined.
+3. **Diagnoses the retrieval bottleneck** and adds a fourth, option-aware retrieval variant.
+4. **Evaluates rigorously**. It reports the official metric next to a format-robust metric, with 95% Wilson
+   intervals and paired McNemar tests, because 306 questions is too few to trust a ±2-point difference.
 
-**4. Evaluate the model via `python data/assignment_results/evaluate_gemini.py`**
+<!-- RESULTS:START -->
+### Results (gemini-3.5-flash-lite, 306 questions)
 
-**5. Implement three enhancement strategies in `kg_rag/rag_based_generation/GPT/run_mcq_qa.py`.**
+![accuracy](report/accuracy.png)
 
-**6. Evaluate these model variants by changing the model output path in the file `data/assignment_results/evaluate_gemini.py` and running it.**
+| Mode | Strategy | Accuracy (official) | Accuracy (robust) | 95% CI | Δ vs KG-RAG | McNemar p | Answer in context |
+|---|---|---|---|---|---|---|---|
+| 0 | kg_rag | 85.3% | **85.3%** | 80.9–88.8 | – | – | 86.3% |
+| 1 | kg_rag_json | 83.0% | **83.0%** | 78.4–86.8 | -2.3 | 0.0923 | 86.3% |
+| 2 | kg_rag_prior | 89.9% | **89.9%** | 86.0–92.8 | +4.6 | 0.0013 | 86.3% |
+| 3 | kg_rag_json_prior | 87.6% | **87.6%** | 83.4–90.8 | +2.3 | 0.1671 | 86.3% |
+| 4 | kg_rag_option_aware | 89.2% | **89.2%** | 85.2–92.2 | +3.9 | 0.0169 | 90.2% |
 
+Best variant: **II. Prior knowledge**, 89.9% vs 85.3% for the KG-RAG baseline. The full write-up is in [report/report.pdf](report/report.pdf).
+<!-- RESULTS:END -->
 
-
-
-
-## Original README
-
-<p align="center">
-  <img src="https://github.com/BaranziniLab/KG_RAG/assets/42702311/0b2f5b42-761e-4d5b-8d6f-77c8b965f017" width="450">
-</p>
-
-
-
-
-## Table of Contents
-[What is KG-RAG](https://github.com/C-anwoy/LLM2401-Assignment#what-is-kg-rag)
-
-[Example use case of KG-RAG](https://github.com/C-anwoy/LLM2401-Assignment#example-use-case-of-kg-rag)
- - [Prompting GPT without KG-RAG](https://github.com/C-anwoy/LLM2401-Assignment#without-kg-rag)  
- - [Prompting GPT with KG-RAG](https://github.com/C-anwoy/LLM2401-Assignment#with-kg-rag)
- - [Example notebook for KG-RAG with GPT](https://github.com/C-anwoy/LLM2401-Assignment/blob/main/notebooks/kg_rag_based_gpt_prompts.ipynb)
-
-[How to run KG-RAG](https://github.com/C-anwoy/LLM2401-Assignment#how-to-run-kg-rag)
- - [Step 1: Clone the repo](https://github.com/C-anwoy/LLM2401-Assignment#step-1-clone-the-repo)
- - [Step 2: Create a virtual environment](https://github.com/C-anwoy/LLM2401-Assignment#step-2-create-a-virtual-environment)
- - [Step 3: Install dependencies](https://github.com/C-anwoy/LLM2401-Assignment#step-3-install-dependencies)
- - [Step 4: Update config.yaml](https://github.com/C-anwoy/LLM2401-Assignment#step-4-update-configyaml)
- - [Step 5: Run the setup script](https://github.com/C-anwoy/LLM2401-Assignment#step-5-run-the-setup-script)
- - [Step 6: Run KG-RAG from your terminal](https://github.com/C-anwoy/LLM2401-Assignment#step-6-run-kg-rag-from-your-terminal)
-    - [Using GPT](https://github.com/C-anwoy/LLM2401-Assignment#using-gpt)
-    - [Using GPT interactive mode](https://github.com/C-anwoy/LLM2401-Assignment/blob/main/README.md#using-gpt-interactive-mode)
-    - [Using Llama](https://github.com/C-anwoy/LLM2401-Assignment#using-llama)
-    - [Using Llama interactive mode](https://github.com/C-anwoy/LLM2401-Assignment/blob/main/README.md#using-llama-interactive-mode)
-  - [Command line arguments for KG-RAG](https://github.com/C-anwoy/LLM2401-Assignment?tab=readme-ov-file#command-line-arguments-for-kg-rag)
-  
-[BiomixQA: Benchmark dataset](https://github.com/C-anwoy/LLM2401-Assignment/tree/main?tab=readme-ov-file#biomixqa-benchmark-dataset)
-
-[Citation](https://github.com/C-anwoy/LLM2401-Assignment/blob/main/README.md#citation)
-
-
-## What is KG-RAG?
-
-KG-RAG stands for Knowledge Graph-based Retrieval Augmented Generation.
-
-### Start by watching the video of KG-RAG
-
-<video src="https://github.com/BaranziniLab/KG_RAG/assets/42702311/86e5b8a3-eb58-4648-95a4-271e9c69b4ed" controls="controls" style="max-width: 730px;">
-</video>
-
-It is a task agnostic framework that combines the explicit knowledge of a Knowledge Graph (KG) with the implicit knowledge of a Large Language Model (LLM). Here is the [arXiv preprint](https://arxiv.org/abs/2311.17330) of the work.
-
-Here, we utilize a massive biomedical KG called [SPOKE](https://spoke.ucsf.edu/) as the provider for the biomedical context. SPOKE has incorporated over 40 biomedical knowledge repositories from diverse domains, each focusing on biomedical concept like genes, proteins, drugs, compounds, diseases, and their established connections. SPOKE consists of more than 27 million nodes of 21 different types and 53 million edges of 55 types [[Ref](https://doi.org/10.1093/bioinformatics/btad080)]
-
-
-The main feature of KG-RAG is that it extracts "prompt-aware context" from SPOKE KG, which is defined as: 
-
-**the minimal context sufficient enough to respond to the user prompt.** 
-
-Hence, this framework empowers a general-purpose LLM by incorporating an optimized domain-specific 'prompt-aware context' from a biomedical KG.
-
-## Example use case of KG-RAG
-Following snippet shows the news from FDA [website](https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-weight-management-patients-bardet-biedl-syndrome-aged-6-or-older) about the drug **"setmelanotide"** approved by FDA for weight management in patients with *Bardet-Biedl Syndrome*
-
-<img src="https://github.com/BaranziniLab/KG_RAG/assets/42702311/fc4d0b8d-0edb-461d-86c5-9d0d191bd97d" width="600" height="350">
-
-### Ask GPT-4 about the above drug:
-
-### WITHOUT KG-RAG
-
-*Note: This example was run using KG-RAG v0.3.0. We are prompting GPT from the terminal, NOT from the chatGPT browser. Temperature parameter is set to 0 for all the analysis. Refer [this](https://github.com/C-anwoy/LLM2401-Assignment/blob/main/config.yaml) yaml file for parameter setting*
-
-<video src="https://github.com/C-anwoy/LLM2401-Assignment/assets/42702311/dbabb812-2a8a-48b6-9785-55b983cb61a4" controls="controls" style="max-width: 730px;">
-</video>
-
-### WITH KG-RAG
-
-*Note: This example was run using KG-RAG v0.3.0. Temperature parameter is set to 0 for all the analysis. Refer [this](https://github.com/BaranziniLab/KG_RAG/blob/main/config.yaml) yaml file for parameter setting*
-
-<video src="https://github.com/C-anwoy/LLM2401-Assignment/assets/42702311/acd08954-a496-4a61-a3b1-8fc4e647b2aa" controls="controls" style="max-width: 730px;">
-</video>
-
-You can see that, KG-RAG was able to give the correct information about the FDA approved [drug](https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-weight-management-patients-bardet-biedl-syndrome-aged-6-or-older).
-
-## How to run KG-RAG
-
-**Note: At the moment, KG-RAG is specifically designed for running prompts related to Diseases. We are actively working on improving its versatility.**
-
-### Step 1: Clone the repo
-
-Clone this repository. All Biomedical data used in the paper are uploaded to this repository, hence you don't have to download that separately.
-
-### Step 2: Create a virtual environment
-Note: Scripts in this repository were run using python 3.10.9
-```
-conda create -n kg_rag python=3.10.9
-conda activate kg_rag
-cd KG_RAG
-```
-
-### Step 3: Install dependencies
+## How it works
 
 ```
-pip install -r requirements.txt
+question ─► (1) disease NER (Gemini, JSON) ─► (2) match to SPOKE disease nodes (MiniLM cosine)
+         ─► (3) fetch each node's KG facts  ─► (4) prompt-aware pruning (PubMedBERT similarity,
+              75th percentile & ≥0.5, ≤150 facts) ─► (5) format context (strategy) ─► Gemini ─► {"answer": ...}
 ```
 
-### Step 4: Run the setup script
-Note: Make sure you are in KG_RAG folder. 
+| Mode | Strategy | What changes |
+|---|---|---|
+| 0 | **KG-RAG baseline** | Facts as sentences: *"Disease psoriasis associates Gene HLA-B."* |
+| 1 | **Structured (JSON) context** | Facts are parsed back into typed triples and regrouped as `Diseases → psoriasis → Genetic Associations → [{Gene, Provenance}]`. Duplicates are merged, and nothing is dropped: the parser covers 99.3% of KG sentences, and the rest are kept verbatim. |
+| 2 | **Prior-knowledge suffix** | Domain and task priors are appended after the context, e.g. *"Similar diseases tend to have similar gene associations"* ([prior_knowledge.yaml](prior_knowledge.yaml)). |
+| 3 | **JSON + prior knowledge** | Aggregation of 1 and 2. |
+| 4 | **Option-aware retrieval** *(extra)* | Mode 3 plus every KG fact of the matched diseases that mentions one of the answer options. This targets the retrieval failure measured below. |
 
-Running the setup script will create disease vector database for KG-RAG
+All modes share **one retrieval per question**, so differences between modes 0–3 come only from how the context is
+presented.
+
+## Engineering notes
+
+- **Faithful port, lighter stack.** [`kg_rag/pipeline/retrieval.py`](kg_rag/pipeline/retrieval.py) uses the same
+  models, thresholds and ordering as the original `retrieve_context`. The Chroma store is replaced with an
+  equivalent in-memory cosine top-1 search over the 6,304 disease nodes. MiniLM embeddings are L2-normalised, so the
+  ranking is identical.
+- **Bugs found and fixed in the starter code.**
+  - `temperature` was accepted but never passed to Gemini, so runs were not deterministic.
+  - The evaluator returns *wrong* for any answer that is not strict JSON.
+  - `gemini-1.5-flash` has been retired by Google and the 2.5 family is closed to new keys, so the model id is
+    configurable. The default is `gemini-3.5-flash-lite`, because the free tier allows only 20 requests a day for
+    `gemini-3.5-flash`.
+  - Gemini's default "thinking" is turned down to the minimum to keep the comparison with a non-reasoning model fair.
+- **Reproducibility and cost.** Every LLM response is cached in SQLite, keyed on (model, system prompt, prompt,
+  temperature), and sentence embeddings are cached per KG node. Interrupted runs resume, and re-evaluation is free.
+  A thread pool with a requests-per-minute limiter and exponential back-off handles API quotas.
+- **Safety.** The vector index is rebuilt from the CSV instead of unpickling the repository's `.pickle` file.
+- **Tests.** `pytest` covers the triple parser, JSON structuring, prompt construction, entity-response parsing, both
+  evaluators and the confidence intervals. The tests need no network or GPU.
+
+## Repository layout
 
 ```
-python -m kg_rag.run_setup
+kg_rag/pipeline/            ← this project's code
+  retrieval.py              entity extraction, node matching, prompt-aware pruning
+  kg_parse.py               KG sentence → typed triple parser
+  strategies.py             modes 0–4 context builders
+  llm.py                    Gemini client: cache, rate limit, retries
+  evaluate.py               strict + robust accuracy, Wilson CI, McNemar
+  run_mcq.py                CLI runner
+kg_rag/rag_based_generation/GPT/run_mcq_qa.py   assignment entry point (delegates to the pipeline)
+scripts/retrieval_diagnostics.py                offline retrieval-recall analysis (no API key)
+scripts/make_report.py                          figure + PDF report from the metrics
+data/assignment_results/                        model outputs (*.csv), metrics.json, results_table.md
+report/                                         report.pdf
+tests/                                          unit tests
 ```
 
+The rest of the tree (`kg_rag/utility.py`, notebooks, `data/results`) is the original KG-RAG code, kept for
+reference.
+
+## Reproduce
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
+pip install -r requirements-pipeline.txt
+copy .env.example .env            # then paste GOOGLE_API_KEY from https://aistudio.google.com/app/apikey
+
+python -m pytest -q tests                                  # unit tests
+python scripts/retrieval_diagnostics.py                    # offline retrieval analysis
+python -m kg_rag.pipeline.run_mcq --modes 0 1 2 3 4        # or: bash run_gemini.sh
+python data/assignment_results/evaluate_gemini.py          # metrics table
+python scripts/make_report.py                              # figure + report/report.pdf
+```
+
+Useful flags: `--model gemini-3.5-flash` (paid key), `--limit 20` (smoke test), `--gold-entities` (skip LLM entity
+extraction, as an ablation), and `--free-tier`. A full run is about 1,840 Gemini calls. With `--free-tier` the runner
+paces requests, and when the daily quota runs out it stops cleanly; rerun the same command the next day and it
+resumes from the cache. The required modes 0–3 are scheduled before the extra mode 4.
 
 ## Citation
 
 ```
-@article{soman2023biomedical,
-  title={Biomedical knowledge graph-enhanced prompt generation for large language models},
-  author={Soman, Karthik and Rose, Peter W and Morris, John H and Akbas, Rabia E and Smith, Brett and Peetoom, Braian and Villouta-Reyes, Catalina and Cerono, Gabriel and Shi, Yongmei and Rizk-Jackson, Angela and others},
-  journal={arXiv preprint arXiv:2311.17330},
-  year={2023}
-}
+Soman K. et al. (2024). Biomedical knowledge graph-optimized prompt generation for large language models.
+Bioinformatics 40(9). arXiv:2311.17330
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+Original KG-RAG code: [BaranziniLab/KG_RAG](https://github.com/BaranziniLab/KG_RAG) (Apache-2.0). Assignment starter
+repository: [C-anwoy/LLM2401-Assignment](https://github.com/C-anwoy/LLM2401-Assignment).

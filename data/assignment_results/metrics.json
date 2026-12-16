@@ -1,0 +1,80 @@
+{
+  "0": {
+    "name": "kg_rag",
+    "file": "gemini_3.5_flash_lite_kg_rag_based_mcq_0.csv",
+    "n": 306,
+    "strict_accuracy": 85.29,
+    "robust_accuracy": 85.29,
+    "robust_ci95": [
+      80.9,
+      88.8
+    ],
+    "unparseable": 0,
+    "errors": 0,
+    "context_answer_recall": 86.27
+  },
+  "1": {
+    "name": "kg_rag_json",
+    "file": "gemini_3.5_flash_lite_kg_rag_based_mcq_1.csv",
+    "n": 306,
+    "strict_accuracy": 83.01,
+    "robust_accuracy": 83.01,
+    "robust_ci95": [
+      78.4,
+      86.8
+    ],
+    "unparseable": 0,
+    "errors": 0,
+    "context_answer_recall": 86.27,
+    "delta_vs_baseline": -2.28,
+    "mcnemar_p_vs_baseline": 0.0923
+  },
+  "2": {
+    "name": "kg_rag_prior",
+    "file": "gemini_3.5_flash_lite_kg_rag_based_mcq_2.csv",
+    "n": 306,
+    "strict_accuracy": 89.87,
+    "robust_accuracy": 89.87,
+    "robust_ci95": [
+      86.0,
+      92.8
+    ],
+    "unparseable": 0,
+    "errors": 0,
+    "context_answer_recall": 86.27,
+    "delta_vs_baseline": 4.58,
+    "mcnemar_p_vs_baseline": 0.0013
+  },
+  "3": {
+    "name": "kg_rag_json_prior",
+    "file": "gemini_3.5_flash_lite_kg_rag_based_mcq_3.csv",
+    "n": 306,
+    "strict_accuracy": 87.58,
+    "robust_accuracy": 87.58,
+    "robust_ci95": [
+      83.4,
+      90.8
+    ],
+    "unparseable": 0,
+    "errors": 0,
+    "context_answer_recall": 86.27,
+    "delta_vs_baseline": 2.29,
+    "mcnemar_p_vs_baseline": 0.1671
+  },
+  "4": {
+    "name": "kg_rag_option_aware",
+    "file": "gemini_3.5_flash_lite_kg_rag_based_mcq_4.csv",
+    "n": 306,
+    "strict_accuracy": 89.22,
+    "robust_accuracy": 89.22,
+    "robust_ci95": [
+      85.2,
+      92.2
+    ],
+    "unparseable": 0,
+    "errors": 0,
+    "context_answer_recall": 90.2,
+    "delta_vs_baseline": 3.93,
+    "mcnemar_p_vs_baseline": 0.0169
+  }
+}

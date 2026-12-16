@@ -1,0 +1,1529 @@
+question,correct_answer,llm_answer,extracted_entities,matched_nodes,context_has_answer,prompt_chars
+"Out of the given list, which Gene is associated with psoriasis and Takayasu's arteritis. Given list is: SHTN1, HLA-B,  SLC14A2,  BTBD9,  DTNB",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""psoriasis"", ""Takayasu's arteritis""]","[""psoriasis"", ""Takayasu's arteritis""]",True,10770
+"Out of the given list, which Gene is associated with psoriasis and myelodysplastic syndrome. Given list is:  NOD2,  CHEK2, HLA-B, GCKR,  PKNOX2",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""psoriasis"", ""myelodysplastic syndrome""]","[""psoriasis"", ""myelodysplastic syndrome""]",True,12515
+"Out of the given list, which Gene is associated with psoriasis and herpes zoster. Given list is:  MIF, HLA-B,  PLA2G6,  SCN1A, KITLG",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""psoriasis"", ""herpes zoster""]","[""psoriasis"", ""herpes zoster""]",True,11671
+"Out of the given list, which Gene is associated with psoriasis and allergic rhinitis. Given list is:  ATP2B1, HLA-B,  STAT4,  TERT, FADS1",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""psoriasis"", ""allergic rhinitis""]","[""psoriasis"", ""allergic rhinitis""]",True,13579
+"Out of the given list, which Gene is associated with psoriasis and diffuse large B-cell lymphoma. Given list is:  PTPRD, XBP1,  BRCA2,  DMRT1, HLA-B",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""psoriasis"", ""diffuse large B-cell lymphoma""]","[""psoriasis"", ""diffuse large B-cell lymphoma""]",True,11474
+"Out of the given list, which Gene is associated with psoriasis and psoriatic arthritis. Given list is:  IGF2BP2,  GRAMD1B, TNRC18,  SFRP4, HLA-B",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""psoriasis"", ""psoriatic arthritis""]","[""psoriasis"", ""psoriatic arthritis""]",True,10896
+"Out of the given list, which Gene is associated with membranous glomerulonephritis and autoimmune hepatitis. Given list is:  RBFOX1,  RORA, IL2RA,  BTC, HLA-DQA1",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""membranous glomerulonephritis"", ""autoimmune hepatitis""]","[""membranous glomerulonephritis"", ""autoimmune hepatitis""]",True,3609
+"Out of the given list, which Gene is associated with membranous glomerulonephritis and immunoglobulin alpha deficiency. Given list is: HLA-DQA1,  ADH1B,  TM6SF2, TERT,  IL2RA",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""membranous glomerulonephritis"", ""immunoglobulin alpha deficiency""]","[""membranous glomerulonephritis"", ""immunoglobulin alpha deficiency""]",True,4807
+"Out of the given list, which Gene is associated with membranous glomerulonephritis and collagenous colitis. Given list is: HLA-DQA1,  STAT4, ATXN2,  GNE,  RAD51B",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""membranous glomerulonephritis"", ""collagenous colitis""]","[""membranous glomerulonephritis"", ""collagenous colitis""]",True,2938
+"Out of the given list, which Gene is associated with membranous glomerulonephritis and cutaneous lupus erythematosus. Given list is:  ZFHX3,  HLA-DQA1, EPDR1,  CRTC1, HLA-DQA1",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""membranous glomerulonephritis"", ""cutaneous lupus erythematosus""]","[""membranous glomerulonephritis"", ""cutaneous lupus erythematosus""]",True,3082
+"Out of the given list, which Gene is associated with membranous glomerulonephritis and cervix carcinoma. Given list is:  PSCA, HLA-DQA1,  KALRN, HLA-DQA1,  HLA-DRB5",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""membranous glomerulonephritis"", ""cervix carcinoma""]","[""membranous glomerulonephritis"", ""cervix carcinoma""]",True,6051
+"Out of the given list, which Gene is associated with periodontitis and primary angle-closure glaucoma. Given list is: EPDR1,  TYR, IL23R,  STN1,  PRNP",EPDR1,"```json
+{
+  ""answer"": ""EPDR1""
+}
+```","[""periodontitis"", ""primary angle-closure glaucoma""]","[""periodontitis"", ""primary angle-closure glaucoma""]",True,3762
+"Out of the given list, which Gene is associated with Hodgkin's lymphoma and Hodgkin's lymphoma, nodular sclerosis. Given list is: SHTN1,  ERAP1, GATA3,  XBP1,  FTO",GATA3,"```json
+{
+  ""answer"": ""GATA3""
+}
+```","[""Hodgkin's lymphoma"", ""Hodgkin's lymphoma, nodular sclerosis""]","[""Hodgkin's lymphoma"", ""Hodgkin's lymphoma, nodular sclerosis""]",True,4638
+"Out of the given list, which Gene is associated with limited scleroderma and allergic rhinitis. Given list is: TLR1, WNT4,  HLA-DPA1,  PSCA,  DTNB",TLR1,"```json
+{
+  ""answer"": ""TLR1""
+}
+```","[""limited scleroderma"", ""allergic rhinitis""]","[""limited scleroderma"", ""allergic rhinitis""]",True,7601
+"Out of the given list, which Gene is associated with malaria and duodenal ulcer. Given list is:  TP53, ABO, HLA-DPA1,  ADGRV1,  GNE",ABO,"```json
+{
+  ""answer"": ""ABO""
+}
+```","[""malaria"", ""duodenal ulcer""]","[""malaria"", ""duodenal ulcer""]",True,5192
+"Out of the given list, which Gene is associated with malaria and pancreatic carcinoma. Given list is: ABO,  HLA-DPA1,  TNRC6B,  JAK2, TERT",ABO,"```json
+{
+  ""answer"": ""ABO""
+}
+```","[""malaria"", ""pancreatic carcinoma""]","[""malaria"", ""pancreatic carcinoma""]",True,7901
+"Out of the given list, which Gene is associated with focal epilepsy and epilepsy. Given list is: SCN1A,  ABCG2, DTNB,  LRMDA,  CPS1",SCN1A,"```json
+{
+  ""answer"": ""SCN1A""
+}
+```","[""focal epilepsy"", ""epilepsy""]","[""focal epilepsy"", ""epilepsy""]",True,10348
+"Out of the given list, which Gene is associated with hypertrophic cardiomyopathy and dilated cardiomyopathy. Given list is:  ZFPM2,  HLA-B,  BRCA2, MST1, MYH7",MYH7,"```json
+{
+  ""answer"": ""MYH7""
+}
+```","[""hypertrophic cardiomyopathy"", ""dilated cardiomyopathy""]","[""hypertrophic cardiomyopathy"", ""dilated cardiomyopathy""]",True,13455
+"Out of the given list, which Gene is associated with inflammatory bowel disease and ankylosing spondylitis. Given list is:  HOXD3, HNF1B,  TYR, IL23R,  TRAF3IP2",IL23R,"```json
+{
+  ""answer"": ""IL23R""
+}
+```","[""inflammatory bowel disease"", ""ankylosing spondylitis""]","[""inflammatory bowel disease"", ""ankylosing spondylitis""]",True,10758
+"Out of the given list, which Gene is associated with inflammatory bowel disease and ulcerative colitis. Given list is:  GATA3,  IL10,  HOXD3, IL23R, TNFSF15",IL23R,"```json
+{
+  ""answer"": ""TNFSF15""
+}
+```","[""inflammatory bowel disease"", ""ulcerative colitis""]","[""inflammatory bowel disease"", ""ulcerative colitis""]",True,13045
+"Out of the given list, which Gene is associated with inflammatory bowel disease and Crohn's disease. Given list is:  TNRC6B,  ARMS2, RORA,  MORC4, IL23R",IL23R,"```json
+{
+  ""answer"": ""IL23R""
+}
+```","[""inflammatory bowel disease"", ""Crohn's disease""]","[""inflammatory bowel disease"", ""Crohn's disease""]",True,13130
+"Out of the given list, which Gene is associated with interstitial lung disease and triple-receptor negative breast cancer. Given list is:  TERT,  FER, TERT,  PCDH15, PTK2B",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""interstitial lung disease"", ""triple-receptor negative breast cancer""]","[""interstitial lung disease"", ""triple-receptor negative breast cancer""]",True,6444
+"Out of the given list, which Gene is associated with interstitial lung disease and idiopathic pulmonary fibrosis. Given list is:  ATXN2, ERAP1,  RBFOX1,  NANOS1, TERT",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""interstitial lung disease"", ""idiopathic pulmonary fibrosis""]","[""interstitial lung disease"", ""idiopathic pulmonary fibrosis""]",True,9080
+"Out of the given list, which Gene is associated with interstitial lung disease and myeloproliferative neoplasm. Given list is:  ZFPM2,  IL23R, TERT,  THADA, IL23R",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""interstitial lung disease"", ""myeloproliferative neoplasm""]","[""interstitial lung disease"", ""myeloproliferative neoplasm""]",True,6885
+"Out of the given list, which Gene is associated with interstitial lung disease and central nervous system cancer. Given list is:  FGFR2, TERT,  HLA-DQA1,  GTF2I, SLC14A2",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""interstitial lung disease"", ""central nervous system cancer""]","[""interstitial lung disease"", ""central nervous system cancer""]",True,11972
+"Out of the given list, which Gene is associated with interstitial lung disease and estrogen-receptor negative breast cancer. Given list is: TERT,  CACNB2,  ERAP1, PRKAA1,  SHTN1",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""interstitial lung disease"", ""estrogen-receptor negative breast cancer""]","[""interstitial lung disease"", ""estrogen-receptor negative breast cancer""]",True,7917
+"Out of the given list, which Gene is associated with interstitial lung disease and lung adenocarcinoma. Given list is:  CHST11, SYT14, TERT,  BARD1,  USHBP1",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""interstitial lung disease"", ""lung adenocarcinoma""]","[""interstitial lung disease"", ""lung adenocarcinoma""]",True,12477
+"Out of the given list, which Gene is associated with interstitial lung disease and lung carcinoma. Given list is:  BTN2A1,  BRCA2,  STAT3, TERT, TFAP2B",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""interstitial lung disease"", ""lung carcinoma""]","[""interstitial lung disease"", ""lung carcinoma""]",True,11933
+"Out of the given list, which Gene is associated with triple-receptor negative breast cancer and interstitial lung disease. Given list is:  ADGRG6,  FGFR2,  AFAP1, TERT, YLPM1",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""triple-receptor negative breast cancer"", ""interstitial lung disease""]","[""triple-receptor negative breast cancer"", ""interstitial lung disease""]",True,6439
+"Out of the given list, which Gene is associated with triple-receptor negative breast cancer and idiopathic pulmonary fibrosis. Given list is: CRTC1, TERT,  ATG5,  WNT10A,  ULK4",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""triple-receptor negative breast cancer"", ""idiopathic pulmonary fibrosis""]","[""triple-receptor negative breast cancer"", ""idiopathic pulmonary fibrosis""]",True,4253
+"Out of the given list, which Gene is associated with triple-receptor negative breast cancer and myeloproliferative neoplasm. Given list is:  ERAP1,  SNCA, TERT,  ULK4, ADGRG6",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""triple-receptor negative breast cancer"", ""myeloproliferative neoplasm""]","[""triple-receptor negative breast cancer"", ""myeloproliferative neoplasm""]",False,1959
+"Out of the given list, which Gene is associated with triple-receptor negative breast cancer and central nervous system cancer. Given list is:  PLG,  HLA-DQA1, IL6,  ATXN2, TERT",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""triple-receptor negative breast cancer"", ""central nervous system cancer""]","[""triple-receptor negative breast cancer"", ""central nervous system cancer""]",True,7029
+"Out of the given list, which Gene is associated with triple-receptor negative breast cancer and estrogen-receptor negative breast cancer. Given list is: TERT,  KIT,  DGKK, ATP2B1,  IL6",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""triple-receptor negative breast cancer"", ""estrogen-receptor negative breast cancer""]","[""triple-receptor negative breast cancer"", ""estrogen-receptor negative breast cancer""]",True,2969
+"Out of the given list, which Gene is associated with triple-receptor negative breast cancer and lung adenocarcinoma. Given list is: TERT,  POU5F1B,  PLG, IGF1R,  LRMDA",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""triple-receptor negative breast cancer"", ""lung adenocarcinoma""]","[""triple-receptor negative breast cancer"", ""lung adenocarcinoma""]",True,7357
+"Out of the given list, which Gene is associated with triple-receptor negative breast cancer and lung carcinoma. Given list is:  PTPN22, C5, TERT,  FCGR2A,  FADS2",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""triple-receptor negative breast cancer"", ""lung carcinoma""]","[""triple-receptor negative breast cancer"", ""lung carcinoma""]",False,7038
+"Out of the given list, which Gene is associated with lung small cell carcinoma and opiate dependence. Given list is:  CFH,  CLPTM1L, TERT,  FAT3, ADGRV1",ADGRV1,"```json
+{
+  ""answer"": ""ADGRV1""
+}
+```","[""lung small cell carcinoma"", ""opiate dependence""]","[""lung small cell carcinoma"", ""opiate dependence""]",True,5698
+"Out of the given list, which Gene is associated with lung small cell carcinoma and cervix carcinoma. Given list is: TERT, ADGRV1,  PHGDH,  CACNA1D,  TFAP2B",ADGRV1,"```json
+{
+  ""answer"": ""ADGRV1""
+}
+```","[""lung small cell carcinoma"", ""cervix carcinoma""]","[""lung small cell carcinoma"", ""cervix carcinoma""]",True,7398
+"Out of the given list, which Gene is associated with male breast cancer and urticaria. Given list is:  BABAM1, RAD51B,  PHGDH, ABO,  TERT",RAD51B,"```json
+{
+  ""answer"": ""RAD51B""
+}
+```","[""male breast cancer"", ""urticaria""]","[""male breast cancer"", ""urticaria""]",True,3383
+"Out of the given list, which Gene is associated with idiopathic pulmonary fibrosis and interstitial lung disease. Given list is:  COL22A1,  KIF1B, TERT,  CLPTM1L, HLA-DQA1",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""idiopathic pulmonary fibrosis"", ""interstitial lung disease""]","[""idiopathic pulmonary fibrosis"", ""interstitial lung disease""]",True,9208
+"Out of the given list, which Gene is associated with idiopathic pulmonary fibrosis and triple-receptor negative breast cancer. Given list is:  RELN, TERT,  PLA2R1, DNMT3A,  ABO",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""idiopathic pulmonary fibrosis"", ""triple-receptor negative breast cancer""]","[""idiopathic pulmonary fibrosis"", ""triple-receptor negative breast cancer""]",True,4249
+"Out of the given list, which Gene is associated with idiopathic pulmonary fibrosis and myeloproliferative neoplasm. Given list is: STAT4,  UMOD,  ADGRV1,  UMPS, TERT",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""idiopathic pulmonary fibrosis"", ""myeloproliferative neoplasm""]","[""idiopathic pulmonary fibrosis"", ""myeloproliferative neoplasm""]",True,4735
+"Out of the given list, which Gene is associated with idiopathic pulmonary fibrosis and central nervous system cancer. Given list is: LOXL1, TERT,  KALRN,  RP1,  IL6",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""idiopathic pulmonary fibrosis"", ""central nervous system cancer""]","[""idiopathic pulmonary fibrosis"", ""central nervous system cancer""]",True,9766
+"Out of the given list, which Gene is associated with idiopathic pulmonary fibrosis and estrogen-receptor negative breast cancer. Given list is: TERT,  TNFSF15, NTM,  IGF2BP2,  STN1",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""idiopathic pulmonary fibrosis"", ""estrogen-receptor negative breast cancer""]","[""idiopathic pulmonary fibrosis"", ""estrogen-receptor negative breast cancer""]",True,5680
+"Out of the given list, which Gene is associated with idiopathic pulmonary fibrosis and lung adenocarcinoma. Given list is: HLA-B,  CFH,  PSCA, TERT,  USHBP1",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""idiopathic pulmonary fibrosis"", ""lung adenocarcinoma""]","[""idiopathic pulmonary fibrosis"", ""lung adenocarcinoma""]",True,10258
+"Out of the given list, which Gene is associated with idiopathic pulmonary fibrosis and lung carcinoma. Given list is: ABCG2,  SULT1B1,  ERAP1, TERT,  CHST11",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""idiopathic pulmonary fibrosis"", ""lung carcinoma""]","[""idiopathic pulmonary fibrosis"", ""lung carcinoma""]",True,9778
+"Out of the given list, which Gene is associated with thyroid gland papillary carcinoma and hypothyroidism. Given list is:  CLPTM1L,  MYBPC3,  FAM227B, VAV3, PRNP",VAV3,"```json
+{
+  ""answer"": ""PRNP""
+}
+```","[""thyroid gland papillary carcinoma"", ""hypothyroidism""]","[""thyroid gland papillary carcinoma"", ""hypothyroidism""]",False,8704
+"Out of the given list, which Gene is associated with thyroid gland papillary carcinoma and differentiated thyroid gland carcinoma. Given list is:  ACOXL, POU5F1B, VAV3,  PSCA,  ZFPM2",VAV3,"```json
+{
+  ""answer"": ""ZFPM2""
+}
+```","[""thyroid gland papillary carcinoma"", ""differentiated thyroid gland carcinoma""]","[""thyroid gland papillary carcinoma"", ""differentiated thyroid gland carcinoma""]",False,2845
+"Out of the given list, which Gene is associated with mature B-cell neoplasm and androgenic alopecia. Given list is:  HLA-DPA1,  PRKAG2, ERAP1, SLC14A2,  FER",SLC14A2,"```json
+{
+  ""answer"": ""HLA-DPA1""
+}
+```","[""mature B-cell neoplasm"", ""androgenic alopecia""]","[""mature B-cell neoplasm"", ""androgenic alopecia""]",False,4199
+"Out of the given list, which Gene is associated with mature B-cell neoplasm and cocaine dependence. Given list is:  TLR1, SLC14A2,  SCN1A,  IL12RB2, PLG",SLC14A2,"```json
+{
+  ""answer"": ""TLR1""
+}
+```","[""mature B-cell neoplasm"", ""cocaine dependence""]","[""mature B-cell neoplasm"", ""cocaine dependence""]",False,2777
+"Out of the given list, which Gene is associated with hepatitis B and lymphoma. Given list is:  KALRN, HLA-DQB2,  ALDH1A2, STAT4,  FBN1",HLA-DQB2,"```json
+{
+  ""answer"": ""HLA-DQB2""
+}
+```","[""hepatitis B"", ""lymphoma""]","[""hepatitis B"", ""lymphoma""]",True,9193
+"Out of the given list, which Gene is associated with autoimmune hepatitis and membranous glomerulonephritis. Given list is:  STAT4, HLA-DQA1, TNFSF13,  CFH,  KITLG",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""autoimmune hepatitis"", ""membranous glomerulonephritis""]","[""autoimmune hepatitis"", ""membranous glomerulonephritis""]",True,3598
+"Out of the given list, which Gene is associated with autoimmune hepatitis and oral cavity cancer. Given list is:  CACNA2D1, HLF,  SULT1B1, HLA-DQB1,  DLEU7",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""autoimmune hepatitis"", ""oral cavity cancer""]","[""autoimmune hepatitis"", ""oral cavity cancer""]",True,2566
+"Out of the given list, which Gene is associated with autoimmune hepatitis and immunoglobulin alpha deficiency. Given list is: HLA-DQA1,  HLA-DQB1,  UCK2,  PLA2R1, HLA-DQA1",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""autoimmune hepatitis"", ""immunoglobulin alpha deficiency""]","[""autoimmune hepatitis"", ""immunoglobulin alpha deficiency""]",True,4041
+"Out of the given list, which Gene is associated with autoimmune hepatitis and collagenous colitis. Given list is:  KALRN,  TERT, PLA2R1,  NANOS1, HLA-DQA1",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""autoimmune hepatitis"", ""collagenous colitis""]","[""autoimmune hepatitis"", ""collagenous colitis""]",True,2233
+"Out of the given list, which Gene is associated with autoimmune hepatitis and oropharynx cancer. Given list is:  EYA2,  LOXL1,  BTBD9, TMEM71, HLA-DQB1",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""autoimmune hepatitis"", ""oropharynx cancer""]","[""autoimmune hepatitis"", ""oropharynx cancer""]",True,2281
+"Out of the given list, which Gene is associated with autoimmune hepatitis and nephrotic syndrome. Given list is:  IGF1R, HLA-DQB1,  IL2RA,  SLC17A4, EPDR1",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""autoimmune hepatitis"", ""nephrotic syndrome""]","[""autoimmune hepatitis"", ""nephrotic syndrome""]",True,8141
+"Out of the given list, which Gene is associated with autoimmune hepatitis and rheumatic heart disease. Given list is:  KAT2B, HLA-DQB1,  GSDMB,  ALDH1A2, THADA",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""autoimmune hepatitis"", ""rheumatic heart disease""]","[""autoimmune hepatitis"", ""rheumatic heart disease""]",True,2633
+"Out of the given list, which Gene is associated with autoimmune hepatitis and cutaneous lupus erythematosus. Given list is:  PTPN22, HLA-DQA1,  CACNB2, CCDC33,  IL2RA",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""autoimmune hepatitis"", ""cutaneous lupus erythematosus""]","[""autoimmune hepatitis"", ""cutaneous lupus erythematosus""]",True,2355
+"Out of the given list, which Gene is associated with autoimmune hepatitis and cervix carcinoma. Given list is:  FAT3,  HLA-DPA1, HLA-DQA1, CACNA1S,  CACNA2D1",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""autoimmune hepatitis"", ""cervix carcinoma""]","[""autoimmune hepatitis"", ""cervix carcinoma""]",True,5472
+"Out of the given list, which Gene is associated with primary angle-closure glaucoma and periodontitis. Given list is: EPDR1,  ADH1B,  USHBP1,  POU5F1B, SHTN1",EPDR1,"```json
+{
+  ""answer"": ""EPDR1""
+}
+```","[""primary angle-closure glaucoma"", ""periodontitis""]","[""primary angle-closure glaucoma"", ""periodontitis""]",True,3876
+"Out of the given list, which Gene is associated with non-alcoholic fatty liver disease and liver cirrhosis. Given list is:  IL23R, RP1,  PSCA, PNPLA3,  PLG",PNPLA3,"```json
+{
+  ""answer"": ""PNPLA3""
+}
+```","[""non-alcoholic fatty liver disease"", ""liver cirrhosis""]","[""non-alcoholic fatty liver disease"", ""liver cirrhosis""]",True,10592
+"Out of the given list, which Gene is associated with non-alcoholic fatty liver disease and non-alcoholic steatohepatitis. Given list is: C5AR1, PNPLA3,  ABCG2,  BTC,  UMPS",PNPLA3,"```json
+{
+  ""answer"": ""PNPLA3""
+}
+```","[""non-alcoholic fatty liver disease"", ""non-alcoholic steatohepatitis""]","[""non-alcoholic fatty liver disease"", ""non-alcoholic steatohepatitis""]",True,5019
+"Out of the given list, which Gene is associated with hypothyroidism and thyroid gland papillary carcinoma. Given list is:  PRKACB, FAM13A, VAV3,  ZFPM2,  TERT",VAV3,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""hypothyroidism"", ""thyroid gland papillary carcinoma""]","[""hypothyroidism"", ""thyroid gland papillary carcinoma""]",True,8630
+"Out of the given list, which Gene is associated with hypothyroidism and differentiated thyroid gland carcinoma. Given list is:  PNPLA3,  RELN,  RP1, STAT4, VAV3",VAV3,"```json
+{
+  ""answer"": ""STAT4""
+}
+```","[""hypothyroidism"", ""differentiated thyroid gland carcinoma""]","[""hypothyroidism"", ""differentiated thyroid gland carcinoma""]",True,7116
+"Out of the given list, which Gene is associated with liver cirrhosis and non-alcoholic fatty liver disease. Given list is:  HYKK, PLA2G6,  ADH1B, PNPLA3,  RGS14",PNPLA3,"```json
+{
+  ""answer"": ""PNPLA3""
+}
+```","[""liver cirrhosis"", ""non-alcoholic fatty liver disease""]","[""liver cirrhosis"", ""non-alcoholic fatty liver disease""]",True,10622
+"Out of the given list, which Gene is associated with liver cirrhosis and head and neck cancer. Given list is: CACNA2D1,  HLA-DQA1,  ADGRV1, YLPM1,  STN1",CACNA2D1,"```json
+{
+  ""answer"": ""STN1""
+}
+```","[""liver cirrhosis"", ""head and neck cancer""]","[""liver cirrhosis"", ""head and neck cancer""]",False,12588
+"Out of the given list, which Gene is associated with liver cirrhosis and non-alcoholic steatohepatitis. Given list is:  SCN1A,  EYA2,  CACNA2D1, HBB, PNPLA3",PNPLA3,"```json
+{
+  ""answer"": ""PNPLA3""
+}
+```","[""liver cirrhosis"", ""non-alcoholic steatohepatitis""]","[""liver cirrhosis"", ""non-alcoholic steatohepatitis""]",True,6853
+"Out of the given list, which Gene is associated with liver cirrhosis and uveal melanoma. Given list is:  VAV3,  PSCA, CACNA2D1,  NTM, SULT1B1",CACNA2D1,"```json
+{
+  ""answer"": ""MIR146A""
+}
+```","[""liver cirrhosis"", ""uveal melanoma""]","[""liver cirrhosis"", ""uveal melanoma""]",False,7962
+"Out of the given list, which Gene is associated with Takayasu's arteritis and psoriasis. Given list is:  ABCG2, HLA-B,  CACNA1C, RGS14,  PTPN22",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""Takayasu's arteritis"", ""psoriasis""]","[""Takayasu's arteritis"", ""psoriasis""]",True,10712
+"Out of the given list, which Gene is associated with Takayasu's arteritis and myelodysplastic syndrome. Given list is:  CCDC33,  PCDH15, RBFOX1, HLA-B,  ERAP1",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""Takayasu's arteritis"", ""myelodysplastic syndrome""]","[""Takayasu's arteritis"", ""myelodysplastic syndrome""]",True,8723
+"Out of the given list, which Gene is associated with Takayasu's arteritis and herpes zoster. Given list is: HLA-B,  STAT6,  HLA-DQA1, HBB,  CFH",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""Takayasu's arteritis"", ""herpes zoster""]","[""Takayasu's arteritis"", ""herpes zoster""]",True,7815
+"Out of the given list, which Gene is associated with Takayasu's arteritis and allergic rhinitis. Given list is: HLA-DQB2,  CRTC1,  FAM13A,  TNRC6B, HLA-B",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""Takayasu's arteritis"", ""allergic rhinitis""]","[""Takayasu's arteritis"", ""allergic rhinitis""]",True,10100
+"Out of the given list, which Gene is associated with Takayasu's arteritis and diffuse large B-cell lymphoma. Given list is: HLA-B,  PLG,  BRCA2,  PNPLA3, PBX2",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""Takayasu's arteritis"", ""diffuse large B-cell lymphoma""]","[""Takayasu's arteritis"", ""diffuse large B-cell lymphoma""]",True,7615
+"Out of the given list, which Gene is associated with Takayasu's arteritis and psoriatic arthritis. Given list is:  RELN, HLA-B,  HLA-B,  SNTB1, SCN1A",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""Takayasu's arteritis"", ""psoriatic arthritis""]","[""Takayasu's arteritis"", ""psoriatic arthritis""]",True,7146
+"Out of the given list, which Gene is associated with oral cavity cancer and autoimmune hepatitis. Given list is:  KAT2B, TTLL5, HLA-DQB1,  HOXD3,  SAMM50",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""oral cavity cancer"", ""autoimmune hepatitis""]","[""oral cavity cancer"", ""autoimmune hepatitis""]",True,2566
+"Out of the given list, which Gene is associated with oral cavity cancer and oropharynx cancer. Given list is:  GCKR, HLA-DQB1, CACNA1S,  TNFSF15,  RAD51B",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""oral cavity cancer"", ""oropharynx cancer""]","[""oral cavity cancer"", ""oropharynx cancer""]",True,2012
+"Out of the given list, which Gene is associated with oral cavity cancer and nephrotic syndrome. Given list is: ARMS2, HLA-DQB1,  LOXL1,  HLA-B,  ACOXL",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""oral cavity cancer"", ""nephrotic syndrome""]","[""oral cavity cancer"", ""nephrotic syndrome""]",True,7794
+"Out of the given list, which Gene is associated with oral cavity cancer and rheumatic heart disease. Given list is: HLA-DQB1,  HBB, TNNT2,  ITPA,  HLA-DQB1",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""oral cavity cancer"", ""rheumatic heart disease""]","[""oral cavity cancer"", ""rheumatic heart disease""]",True,2314
+"Out of the given list, which Gene is associated with oral cavity cancer and pancreatic carcinoma. Given list is: CLPTM1L,  CASZ1, AKAP6,  HERC2,  IL6",CLPTM1L,"```json
+{
+  ""answer"": ""CLPTM1L""
+}
+```","[""oral cavity cancer"", ""pancreatic carcinoma""]","[""oral cavity cancer"", ""pancreatic carcinoma""]",True,5917
+"Out of the given list, which Gene is associated with immunoglobulin alpha deficiency and membranous glomerulonephritis. Given list is: HLA-DQA1, HLA-DQB1,  MYH7,  TNRC6B,  CRTC1",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""immunoglobulin alpha deficiency"", ""membranous glomerulonephritis""]","[""immunoglobulin alpha deficiency"", ""membranous glomerulonephritis""]",True,4812
+"Out of the given list, which Gene is associated with immunoglobulin alpha deficiency and autoimmune hepatitis. Given list is:  SLC14A2,  PRKAG2, HLA-DQA1, HLA-DQA1,  PLG",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""immunoglobulin alpha deficiency"", ""autoimmune hepatitis""]","[""immunoglobulin alpha deficiency"", ""autoimmune hepatitis""]",True,4037
+"Out of the given list, which Gene is associated with immunoglobulin alpha deficiency and collagenous colitis. Given list is: GATA3, HLA-DQA1,  SNTB1,  CHEK2,  HLA-DRB5",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""immunoglobulin alpha deficiency"", ""collagenous colitis""]","[""immunoglobulin alpha deficiency"", ""collagenous colitis""]",True,3385
+"Out of the given list, which Gene is associated with immunoglobulin alpha deficiency and cutaneous lupus erythematosus. Given list is:  PLA2R1,  DTNB,  FER, HLA-DQA1, PINX1",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""immunoglobulin alpha deficiency"", ""cutaneous lupus erythematosus""]","[""immunoglobulin alpha deficiency"", ""cutaneous lupus erythematosus""]",True,3502
+"Out of the given list, which Gene is associated with immunoglobulin alpha deficiency and cervix carcinoma. Given list is:  CLPTM1L,  STAT3, HLA-DQA1,  ABO, HLA-DPB1",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""immunoglobulin alpha deficiency"", ""cervix carcinoma""]","[""immunoglobulin alpha deficiency"", ""cervix carcinoma""]",True,6588
+"Out of the given list, which Gene is associated with myelodysplastic syndrome and psoriasis. Given list is: VAV3,  TERT,  CLPTM1L,  PTPN22, HLA-B",HLA-B,"```json
+{
+  ""answer"": ""RUNX1""
+}
+```","[""myelodysplastic syndrome"", ""psoriasis""]","[""myelodysplastic syndrome"", ""psoriasis""]",True,12677
+"Out of the given list, which Gene is associated with myelodysplastic syndrome and Takayasu's arteritis. Given list is: BTN3A1,  AKAP6,  CACNA2D1, HLA-B,  CACNA1A",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""myelodysplastic syndrome"", ""Takayasu's arteritis""]","[""myelodysplastic syndrome"", ""Takayasu's arteritis""]",True,8780
+"Out of the given list, which Gene is associated with myelodysplastic syndrome and herpes zoster. Given list is:  DTNB, HLA-B, ATP2B1,  SLC14A2,  KALRN",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""myelodysplastic syndrome"", ""herpes zoster""]","[""myelodysplastic syndrome"", ""herpes zoster""]",True,9513
+"Out of the given list, which Gene is associated with myelodysplastic syndrome and allergic rhinitis. Given list is:  ARMS2,  CHEK2, HLA-B,  BTN3A1, GSDMB",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""myelodysplastic syndrome"", ""allergic rhinitis""]","[""myelodysplastic syndrome"", ""allergic rhinitis""]",True,11727
+"Out of the given list, which Gene is associated with myelodysplastic syndrome and diffuse large B-cell lymphoma. Given list is:  MIF,  TDP2, TMEM71,  HLA-DQA1, HLA-B",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""myelodysplastic syndrome"", ""diffuse large B-cell lymphoma""]","[""myelodysplastic syndrome"", ""diffuse large B-cell lymphoma""]",True,9264
+"Out of the given list, which Gene is associated with myelodysplastic syndrome and psoriatic arthritis. Given list is:  MST1,  BTNL2, HLA-B,  HERC2, HLA-DQB1",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""myelodysplastic syndrome"", ""psoriatic arthritis""]","[""myelodysplastic syndrome"", ""psoriatic arthritis""]",True,8903
+"Out of the given list, which Gene is associated with differentiated thyroid gland carcinoma and thyroid gland papillary carcinoma. Given list is:  ITPA, CHEK2,  CRTC1,  PLG, VAV3",VAV3,"```json
+{
+  ""answer"": ""CHEK2""
+}
+```","[""differentiated thyroid gland carcinoma"", ""thyroid gland papillary carcinoma""]","[""differentiated thyroid gland carcinoma"", ""thyroid gland papillary carcinoma""]",False,2863
+"Out of the given list, which Gene is associated with differentiated thyroid gland carcinoma and hypothyroidism. Given list is:  ERAP1,  HLA-DQA1, VAV3, PINX1,  PCDH15",VAV3,"```json
+{
+  ""answer"": ""VAV3""
+}
+```","[""differentiated thyroid gland carcinoma"", ""hypothyroidism""]","[""differentiated thyroid gland carcinoma"", ""hypothyroidism""]",True,7050
+"Out of the given list, which Gene is associated with Barrett's esophagus and esophagus adenocarcinoma. Given list is:  HLA-DQB1, CRTC1, HLA-B,  CFH,  MYBPC3",CRTC1,"```json
+{
+  ""answer"": ""CRTC1""
+}
+```","[""Barrett's esophagus"", ""esophagus adenocarcinoma""]","[""Barrett's esophagus"", ""esophagus adenocarcinoma""]",True,3764
+"Out of the given list, which Gene is associated with ankylosing spondylitis and inflammatory bowel disease. Given list is:  LPP, UCK2,  YLPM1,  DAB2IP, IL23R",IL23R,"```json
+{
+  ""answer"": ""IL23R""
+}
+```","[""ankylosing spondylitis"", ""inflammatory bowel disease""]","[""ankylosing spondylitis"", ""inflammatory bowel disease""]",True,10728
+"Out of the given list, which Gene is associated with ankylosing spondylitis and ulcerative colitis. Given list is:  KIT, SAMM50, IL23R,  PSCA,  HLA-DQB1",IL23R,"```json
+{
+  ""answer"": ""IL23R""
+}
+```","[""ankylosing spondylitis"", ""ulcerative colitis""]","[""ankylosing spondylitis"", ""ulcerative colitis""]",True,10829
+"Out of the given list, which Gene is associated with ankylosing spondylitis and anterior uveitis. Given list is:  CFH,  XBP1, ERAP1, SYT14,  HNF1B",ERAP1,"```json
+{
+  ""answer"": ""ERAP1""
+}
+```","[""ankylosing spondylitis"", ""anterior uveitis""]","[""ankylosing spondylitis"", ""anterior uveitis""]",True,7328
+"Out of the given list, which Gene is associated with ankylosing spondylitis and Crohn's disease. Given list is: IL23R,  HLA-DQB1,  TNRC18, EYA2,  SLC2A9",IL23R,"```json
+{
+  ""answer"": ""IL23R""
+}
+```","[""ankylosing spondylitis"", ""Crohn's disease""]","[""ankylosing spondylitis"", ""Crohn's disease""]",True,10880
+"Out of the given list, which Gene is associated with rheumatoid arthritis and myositis. Given list is:  STAT3, BARD1, PTPN22,  PRKN,  C5AR1",PTPN22,"```json
+{
+  ""answer"": ""PTPN22""
+}
+```","[""rheumatoid arthritis"", ""myositis""]","[""rheumatoid arthritis"", ""myositis""]",True,10667
+"Out of the given list, which Gene is associated with neuromyelitis optica and neurotic disorder. Given list is: TNRC18,  PCDH7,  CASZ1,  GATA3, TNXB",TNXB,"```json
+{
+  ""answer"": ""TNXB""
+}
+```","[""neuromyelitis optica"", ""neurotic disorder""]","[""neuromyelitis optica"", ""neurotic disorder""]",True,7639
+"Out of the given list, which Gene is associated with collagenous colitis and membranous glomerulonephritis. Given list is:  PHACTR1,  CASZ1, PNPLA3, HLA-DQA1,  ATP2B1",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""collagenous colitis"", ""membranous glomerulonephritis""]","[""collagenous colitis"", ""membranous glomerulonephritis""]",True,2950
+"Out of the given list, which Gene is associated with collagenous colitis and autoimmune hepatitis. Given list is:  CACNA1D, HLA-DQA1,  AKAP6, MST1,  NTM",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""collagenous colitis"", ""autoimmune hepatitis""]","[""collagenous colitis"", ""autoimmune hepatitis""]",True,2231
+"Out of the given list, which Gene is associated with collagenous colitis and immunoglobulin alpha deficiency. Given list is:  EPAS1,  MYH7, RELN, HLA-DQA1,  KIT",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""collagenous colitis"", ""immunoglobulin alpha deficiency""]","[""collagenous colitis"", ""immunoglobulin alpha deficiency""]",True,3370
+"Out of the given list, which Gene is associated with collagenous colitis and cutaneous lupus erythematosus. Given list is:  MYH7, HLA-DQA1, HLA-DQA1,  TERT,  BARD1",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""collagenous colitis"", ""cutaneous lupus erythematosus""]","[""collagenous colitis"", ""cutaneous lupus erythematosus""]",True,1662
+"Out of the given list, which Gene is associated with collagenous colitis and cervix carcinoma. Given list is:  NEURL1, TERT, HLA-DQA1,  TERT,  SLC17A4",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""collagenous colitis"", ""cervix carcinoma""]","[""collagenous colitis"", ""cervix carcinoma""]",True,4747
+"Out of the given list, which Gene is associated with dengue hemorrhagic fever and intracranial aneurysm. Given list is: RP1,  TLR1,  UCK2,  GNE, FADS1",RP1,"```json
+{
+  ""answer"": ""RP1""
+}
+```","[""dengue hemorrhagic fever"", ""intracranial aneurysm""]","[""dengue hemorrhagic fever"", ""intracranial aneurysm""]",True,6199
+"Out of the given list, which Gene is associated with dengue hemorrhagic fever and wheat allergy. Given list is: RBFOX1,  EPDR1, BABAM1,  PTPN22,  WNT4",RBFOX1,"```json
+{
+  ""answer"": ""RBFOX1""
+}
+```","[""dengue hemorrhagic fever"", ""wheat allergy""]","[""dengue hemorrhagic fever"", ""wheat allergy""]",True,2055
+"Out of the given list, which Gene is associated with neurotic disorder and neuromyelitis optica. Given list is: STAT4,  LACC1, TNXB,  UMPS,  SFRP4",TNXB,"```json
+{
+  ""answer"": ""TNXB""
+}
+```","[""neurotic disorder"", ""neuromyelitis optica""]","[""neurotic disorder"", ""neuromyelitis optica""]",True,7646
+"Out of the given list, which Gene is associated with head and neck cancer and liver cirrhosis. Given list is: TFAP2B,  TERT,  USHBP1, CACNA2D1,  CRTC1",CACNA2D1,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""head and neck cancer"", ""liver cirrhosis""]","[""head and neck cancer"", ""liver cirrhosis""]",False,12521
+"Out of the given list, which Gene is associated with head and neck cancer and uveal melanoma. Given list is:  ABO, CACNA2D1,  PSCA, TERT,  SULT1B1",CACNA2D1,"```json
+{
+  ""answer"": ""CACNA2D1""
+}
+```","[""head and neck cancer"", ""uveal melanoma""]","[""head and neck cancer"", ""uveal melanoma""]",False,8140
+"Out of the given list, which Gene is associated with age related macular degeneration and Kuhnt-Junius degeneration. Given list is: VAV3,  UGT1A8, CFH,  TP53,  HLA-DQA1",CFH,"```json
+{
+  ""answer"": ""CFH""
+}
+```","[""age related macular degeneration"", ""Kuhnt-Junius degeneration""]","[""age related macular degeneration"", ""Kuhnt-Junius degeneration""]",True,5037
+"Out of the given list, which Gene is associated with age related macular degeneration and kidney disease. Given list is:  RAD51B, CFH, C1orf127,  CASZ1,  HAAO",CFH,"```json
+{
+  ""answer"": ""CFH""
+}
+```","[""age related macular degeneration"", ""kidney disease""]","[""age related macular degeneration"", ""kidney disease""]",True,9086
+"Out of the given list, which Gene is associated with Kuhnt-Junius degeneration and age related macular degeneration. Given list is: CFH,  CACNA2D1, STAT4,  LACC1,  SFRP4",CFH,"```json
+{
+  ""answer"": ""CFH""
+}
+```","[""Kuhnt-Junius degeneration"", ""age related macular degeneration""]","[""Kuhnt-Junius degeneration"", ""age related macular degeneration""]",True,5019
+"Out of the given list, which Gene is associated with Kuhnt-Junius degeneration and kidney disease. Given list is:  PRKACB,  MUC5B, TERT, CFH,  CACNA2D1",CFH,"```json
+{
+  ""answer"": ""CFH""
+}
+```","[""Kuhnt-Junius degeneration"", ""kidney disease""]","[""Kuhnt-Junius degeneration"", ""kidney disease""]",True,8164
+"Out of the given list, which Gene is associated with lymphoma and hepatitis B. Given list is: HLA-DQB2,  YLPM1,  MTTP,  HAAO, PTPN22",HLA-DQB2,"```json
+{
+  ""answer"": ""HLA-DQB2""
+}
+```","[""lymphoma"", ""hepatitis B""]","[""lymphoma"", ""hepatitis B""]",True,9194
+"Out of the given list, which Gene is associated with herpes zoster and psoriasis. Given list is:  HLA-DQB1,  HOXD3,  FAM227B, DNMT3A, HLA-B",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""herpes zoster"", ""psoriasis""]","[""herpes zoster"", ""psoriasis""]",True,11777
+"Out of the given list, which Gene is associated with herpes zoster and Takayasu's arteritis. Given list is:  FAM227B, PRKN,  CSNK2B, HLA-B,  FGFR2",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""herpes zoster"", ""Takayasu's arteritis""]","[""herpes zoster"", ""Takayasu's arteritis""]",True,7867
+"Out of the given list, which Gene is associated with herpes zoster and myelodysplastic syndrome. Given list is: HLA-B,  TMEM71, KITLG,  PTPRD,  AHR",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""herpes zoster"", ""myelodysplastic syndrome""]","[""herpes zoster"", ""myelodysplastic syndrome""]",True,9476
+"Out of the given list, which Gene is associated with herpes zoster and allergic rhinitis. Given list is:  HLA-B, HLA-B, IGF2BP2,  CLPTM1L,  CACNA2D1",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""herpes zoster"", ""allergic rhinitis""]","[""herpes zoster"", ""allergic rhinitis""]",True,10828
+"Out of the given list, which Gene is associated with herpes zoster and diffuse large B-cell lymphoma. Given list is: HLA-B,  ATXN2, SLC14A2,  EYA2,  POU5F1B",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""herpes zoster"", ""diffuse large B-cell lymphoma""]","[""herpes zoster"", ""diffuse large B-cell lymphoma""]",True,8924
+"Out of the given list, which Gene is associated with herpes zoster and psoriatic arthritis. Given list is: HLA-B,  ADGRV1, CPS1,  SULT1B1,  ATG5",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""herpes zoster"", ""psoriatic arthritis""]","[""herpes zoster"", ""psoriatic arthritis""]",True,8193
+"Out of the given list, which Gene is associated with duodenal ulcer and malaria. Given list is: IGF1R,  HLA-DQA1,  USHBP1, ABO,  GTF2I",ABO,"```json
+{
+  ""answer"": ""ABO""
+}
+```","[""duodenal ulcer"", ""malaria""]","[""duodenal ulcer"", ""malaria""]",True,5270
+"Out of the given list, which Gene is associated with duodenal ulcer and atrophic gastritis. Given list is:  SLC17A4,  GATA3, MST1, PSCA,  SCN1A",PSCA,"```json
+{
+  ""answer"": ""PSCA""
+}
+```","[""duodenal ulcer"", ""atrophic gastritis""]","[""duodenal ulcer"", ""atrophic gastritis""]",True,3664
+"Out of the given list, which Gene is associated with duodenal ulcer and pancreatic carcinoma. Given list is:  YLPM1,  CFH, ABO, KALRN,  STAT6",ABO,"```json
+{
+  ""answer"": ""ABO""
+}
+```","[""duodenal ulcer"", ""pancreatic carcinoma""]","[""duodenal ulcer"", ""pancreatic carcinoma""]",True,7204
+"Out of the given list, which Gene is associated with duodenal ulcer and gastric fundus cancer. Given list is:  CACNA1S,  MUC5B, FBN1, PSCA,  BTC",PSCA,"```json
+{
+  ""answer"": ""PSCA""
+}
+```","[""duodenal ulcer"", ""gastric fundus cancer""]","[""duodenal ulcer"", ""gastric fundus cancer""]",True,3200
+"Out of the given list, which Gene is associated with non-alcoholic steatohepatitis and non-alcoholic fatty liver disease. Given list is: HLA-DQB2,  ZFPM2,  KALRN, PNPLA3,  DENND1A",PNPLA3,"```json
+{
+  ""answer"": ""PNPLA3""
+}
+```","[""non-alcoholic steatohepatitis"", ""non-alcoholic fatty liver disease""]","[""non-alcoholic steatohepatitis"", ""non-alcoholic fatty liver disease""]",True,5050
+"Out of the given list, which Gene is associated with non-alcoholic steatohepatitis and liver cirrhosis. Given list is: PNPLA3,  SULT1B1,  KIT,  AHR, FAM227B",PNPLA3,"```json
+{
+  ""answer"": ""PNPLA3""
+}
+```","[""non-alcoholic steatohepatitis"", ""liver cirrhosis""]","[""non-alcoholic steatohepatitis"", ""liver cirrhosis""]",True,6890
+"Out of the given list, which Gene is associated with oropharynx cancer and autoimmune hepatitis. Given list is: HLA-DQB1,  TNXB,  FBN1, C9,  BTN3A1",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""oropharynx cancer"", ""autoimmune hepatitis""]","[""oropharynx cancer"", ""autoimmune hepatitis""]",True,2326
+"Out of the given list, which Gene is associated with oropharynx cancer and oral cavity cancer. Given list is: MYBPC3,  KIF1B,  DGKK, HLA-DQB1,  HLA-B",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""oropharynx cancer"", ""oral cavity cancer""]","[""oropharynx cancer"", ""oral cavity cancer""]",True,2002
+"Out of the given list, which Gene is associated with oropharynx cancer and nephrotic syndrome. Given list is:  FER, HLA-DQB1,  FTO, SLC2A9,  RAD51B",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""oropharynx cancer"", ""nephrotic syndrome""]","[""oropharynx cancer"", ""nephrotic syndrome""]",True,7508
+"Out of the given list, which Gene is associated with oropharynx cancer and rheumatic heart disease. Given list is: DENND1A, HLA-DQB1,  VRK2,  TERT,  CACNA1A",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""oropharynx cancer"", ""rheumatic heart disease""]","[""oropharynx cancer"", ""rheumatic heart disease""]",True,2074
+"Out of the given list, which Gene is associated with ulcerative colitis and inflammatory bowel disease. Given list is: SAMD9L, IL23R,  GATA3,  DNMT3A,  RAD51B",IL23R,"```json
+{
+  ""answer"": ""IL23R""
+}
+```","[""ulcerative colitis"", ""inflammatory bowel disease""]","[""ulcerative colitis"", ""inflammatory bowel disease""]",True,13163
+"Out of the given list, which Gene is associated with ulcerative colitis and ankylosing spondylitis. Given list is:  ALDH1A2, IL23R,  DTNB, SNTB1,  MYH7",IL23R,"```json
+{
+  ""answer"": ""IL23R""
+}
+```","[""ulcerative colitis"", ""ankylosing spondylitis""]","[""ulcerative colitis"", ""ankylosing spondylitis""]",True,10785
+"Out of the given list, which Gene is associated with ulcerative colitis and Crohn's disease. Given list is: ZFHX3,  OPTN,  EML4, IL23R,  STN1",IL23R,"```json
+{
+  ""answer"": ""IL23R""
+}
+```","[""ulcerative colitis"", ""Crohn's disease""]","[""ulcerative colitis"", ""Crohn's disease""]",True,13142
+"Out of the given list, which Gene is associated with nephrotic syndrome and autoimmune hepatitis. Given list is:  TNIP1,  CACNA1C, SLC2A9, HLA-DQB1,  CSNK2B",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""nephrotic syndrome"", ""autoimmune hepatitis""]","[""nephrotic syndrome"", ""autoimmune hepatitis""]",True,8072
+"Out of the given list, which Gene is associated with nephrotic syndrome and oral cavity cancer. Given list is:  CRTC1, PLG,  AHR,  SLC14A2, HLA-DQB1",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""nephrotic syndrome"", ""oral cavity cancer""]","[""nephrotic syndrome"", ""oral cavity cancer""]",True,7649
+"Out of the given list, which Gene is associated with nephrotic syndrome and oropharynx cancer. Given list is:  PRKAG2,  SYT14, VAV3, HLA-DQB1,  PNPLA3",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""nephrotic syndrome"", ""oropharynx cancer""]","[""nephrotic syndrome"", ""oropharynx cancer""]",True,7550
+"Out of the given list, which Gene is associated with nephrotic syndrome and rheumatic heart disease. Given list is: GSDMB,  KALRN,  SNTB1, HLA-DQB1,  CRTC1",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""nephrotic syndrome"", ""rheumatic heart disease""]","[""nephrotic syndrome"", ""rheumatic heart disease""]",True,7847
+"Out of the given list, which Gene is associated with myositis and rheumatoid arthritis. Given list is:  C9, RORA,  TERT,  HLA-B, PTPN22",PTPN22,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""myositis"", ""rheumatoid arthritis""]","[""myositis"", ""rheumatoid arthritis""]",True,10579
+"Out of the given list, which Gene is associated with myositis and systemic scleroderma. Given list is:  BTNL2, DMRT1, STAT4,  CLPTM1L,  SLC2A9",STAT4,"```json
+{
+  ""answer"": ""STAT4""
+}
+```","[""myositis"", ""systemic scleroderma""]","[""myositis"", ""systemic scleroderma""]",True,8036
+"Out of the given list, which Gene is associated with myositis and Sjogren's syndrome. Given list is: STAT4,  FTO, ACOXL,  MORC4,  TNXB",STAT4,"```json
+{
+  ""answer"": ""STAT4""
+}
+```","[""myositis"", ""Sjogren's syndrome""]","[""myositis"", ""Sjogren's syndrome""]",True,5994
+"Out of the given list, which Gene is associated with intracranial aneurysm and dengue hemorrhagic fever. Given list is: RP1, IGF1R,  BABAM1,  DLEU7,  ATG5",RP1,"```json
+{
+  ""answer"": ""RP1""
+}
+```","[""intracranial aneurysm"", ""dengue hemorrhagic fever""]","[""intracranial aneurysm"", ""dengue hemorrhagic fever""]",True,6247
+"Out of the given list, which Gene is associated with squamous cell carcinoma and estrogen-receptor negative breast cancer. Given list is: BRCA2,  RBFOX1, UCK2,  PNPLA3,  RAD51B",BRCA2,"```json
+{
+  ""answer"": ""BRCA2""
+}
+```","[""squamous cell carcinoma"", ""estrogen-receptor negative breast cancer""]","[""squamous cell carcinoma"", ""estrogen-receptor negative breast cancer""]",True,8573
+"Out of the given list, which Gene is associated with squamous cell carcinoma and lung squamous cell carcinoma. Given list is:  ARMS2, BRCA2,  BTBD9,  IL6, ALDH1A2",BRCA2,"```json
+{
+  ""answer"": ""BRCA2""
+}
+```","[""squamous cell carcinoma"", ""lung squamous cell carcinoma""]","[""squamous cell carcinoma"", ""lung squamous cell carcinoma""]",True,13068
+"Out of the given list, which Gene is associated with androgenic alopecia and mature B-cell neoplasm. Given list is:  TM6SF2, HLA-B, SLC14A2,  PHGDH,  TTLL5",SLC14A2,"```json
+{
+  ""answer"": ""TBX15""
+}
+```","[""androgenic alopecia"", ""mature B-cell neoplasm""]","[""androgenic alopecia"", ""mature B-cell neoplasm""]",False,4233
+"Out of the given list, which Gene is associated with androgenic alopecia and cocaine dependence. Given list is: GSDMB, SLC14A2,  ATXN2,  PNPLA3,  PRKACB",SLC14A2,"```json
+{
+  ""answer"": ""SLC14A2""
+}
+```","[""androgenic alopecia"", ""cocaine dependence""]","[""androgenic alopecia"", ""cocaine dependence""]",True,5307
+"Out of the given list, which Gene is associated with sclerosing cholangitis and endometrial cancer. Given list is:  FADS2,  RP1, ATXN2,  VRK2, PLA2G6",ATXN2,"```json
+{
+  ""answer"": ""ATXN2""
+}
+```","[""sclerosing cholangitis"", ""endometrial cancer""]","[""sclerosing cholangitis"", ""endometrial cancer""]",True,12961
+"Out of the given list, which Gene is associated with cocaine dependence and mature B-cell neoplasm. Given list is:  CHST11,  GSDMB, ERAP1,  TP63, SLC14A2",SLC14A2,"```json
+{
+  ""answer"": ""FAM53B""
+}
+```","[""cocaine dependence"", ""mature B-cell neoplasm""]","[""cocaine dependence"", ""mature B-cell neoplasm""]",False,2693
+"Out of the given list, which Gene is associated with cocaine dependence and androgenic alopecia. Given list is:  ATG5,  ADGRV1, NEURL1, SLC14A2,  HLA-DPB1",SLC14A2,"```json
+{
+  ""answer"": ""SLC14A2""
+}
+```","[""cocaine dependence"", ""androgenic alopecia""]","[""cocaine dependence"", ""androgenic alopecia""]",True,5348
+"Out of the given list, which Gene is associated with epilepsy and focal epilepsy. Given list is:  NEURL1, SCN1A, HAAO,  CLDN14,  MYBPC3",SCN1A,"```json
+{
+  ""answer"": ""SCN1A""
+}
+```","[""epilepsy"", ""focal epilepsy""]","[""epilepsy"", ""focal epilepsy""]",True,10187
+"Out of the given list, which Gene is associated with myeloproliferative neoplasm and interstitial lung disease. Given list is:  LRMDA, TERT,  CLDN14, UCK2,  STAT3",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""myeloproliferative neoplasm"", ""interstitial lung disease""]","[""myeloproliferative neoplasm"", ""interstitial lung disease""]",True,6854
+"Out of the given list, which Gene is associated with myeloproliferative neoplasm and triple-receptor negative breast cancer. Given list is:  ABO, SCN1A, TERT,  TGM2,  COL22A1",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""myeloproliferative neoplasm"", ""triple-receptor negative breast cancer""]","[""myeloproliferative neoplasm"", ""triple-receptor negative breast cancer""]",True,1929
+"Out of the given list, which Gene is associated with myeloproliferative neoplasm and idiopathic pulmonary fibrosis. Given list is:  FBN1, TERT,  DLEU7,  IL2RA, PTK2B",TERT,"```json
+{""answer"": ""TERT""}
+```","[""myeloproliferative neoplasm"", ""idiopathic pulmonary fibrosis""]","[""myeloproliferative neoplasm"", ""idiopathic pulmonary fibrosis""]",True,4717
+"Out of the given list, which Gene is associated with myeloproliferative neoplasm and central nervous system cancer. Given list is: WNT4, TERT,  VAV3,  ADH1B,  GATA3",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""myeloproliferative neoplasm"", ""central nervous system cancer""]","[""myeloproliferative neoplasm"", ""central nervous system cancer""]",True,7506
+"Out of the given list, which Gene is associated with myeloproliferative neoplasm and estrogen-receptor negative breast cancer. Given list is:  STAT4,  MYH7, BTBD9,  ERAP1, TERT",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""myeloproliferative neoplasm"", ""estrogen-receptor negative breast cancer""]","[""myeloproliferative neoplasm"", ""estrogen-receptor negative breast cancer""]",True,3403
+"Out of the given list, which Gene is associated with myeloproliferative neoplasm and lung adenocarcinoma. Given list is:  SLC17A4,  STAT6, HLA-DQB1, TERT,  PRX",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""myeloproliferative neoplasm"", ""lung adenocarcinoma""]","[""myeloproliferative neoplasm"", ""lung adenocarcinoma""]",True,7960
+"Out of the given list, which Gene is associated with myeloproliferative neoplasm and lung carcinoma. Given list is:  LPP,  TENM2, DMRT1, TERT,  UCK2",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""myeloproliferative neoplasm"", ""lung carcinoma""]","[""myeloproliferative neoplasm"", ""lung carcinoma""]",True,7462
+"Out of the given list, which Gene is associated with rheumatic heart disease and autoimmune hepatitis. Given list is:  SPRED2,  TTLL5,  TLR1, ALDH1A2, HLA-DQB1",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""rheumatic heart disease"", ""autoimmune hepatitis""]","[""rheumatic heart disease"", ""autoimmune hepatitis""]",True,2633
+"Out of the given list, which Gene is associated with rheumatic heart disease and oral cavity cancer. Given list is: HLA-DQB1, IL23R,  TM6SF2,  BTC,  SYT14",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""rheumatic heart disease"", ""oral cavity cancer""]","[""rheumatic heart disease"", ""oral cavity cancer""]",True,2321
+"Out of the given list, which Gene is associated with rheumatic heart disease and oropharynx cancer. Given list is:  PLA2G6, HLA-DQB1, IL23R,  FAM13A,  ADH1B",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""rheumatic heart disease"", ""oropharynx cancer""]","[""rheumatic heart disease"", ""oropharynx cancer""]",True,2073
+"Out of the given list, which Gene is associated with rheumatic heart disease and nephrotic syndrome. Given list is:  CACNA1D,  TFAP2B,  STAT4, HLA-DQB1, PTK2B",HLA-DQB1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""rheumatic heart disease"", ""nephrotic syndrome""]","[""rheumatic heart disease"", ""nephrotic syndrome""]",True,7891
+"Out of the given list, which Gene is associated with atrophic gastritis and duodenal ulcer. Given list is:  HOXD3,  ATP2B1, PSCA, CDK8,  CACNA1A",PSCA,"```json
+{
+  ""answer"": ""PSCA""
+}
+```","[""atrophic gastritis"", ""duodenal ulcer""]","[""atrophic gastritis"", ""duodenal ulcer""]",True,3631
+"Out of the given list, which Gene is associated with atrophic gastritis and gastric fundus cancer. Given list is: EYA2,  CDKAL1,  KAT2B,  PSCA, PSCA",PSCA,"```json
+{
+  ""answer"": ""PSCA""
+}
+```","[""atrophic gastritis"", ""gastric fundus cancer""]","[""atrophic gastritis"", ""gastric fundus cancer""]",True,2281
+"Out of the given list, which Gene is associated with wheat allergy and dengue hemorrhagic fever. Given list is:  NEURL1, DLEU7,  DMRT1,  ADGRG6, RBFOX1",RBFOX1,"```json
+{
+  ""answer"": ""RBFOX1""
+}
+```","[""wheat allergy"", ""dengue hemorrhagic fever""]","[""wheat allergy"", ""dengue hemorrhagic fever""]",True,2004
+"Out of the given list, which Gene is associated with pulmonary hypertension and dermatomyositis. Given list is:  CLPTM1L,  C5, HLA-DPA1, AHR,  HLA-DQA1",HLA-DPA1,"```json
+{
+  ""answer"": ""HLA-DPA1""
+}
+```","[""pulmonary hypertension"", ""dermatomyositis""]","[""pulmonary hypertension"", ""dermatomyositis""]",True,8149
+"Out of the given list, which Gene is associated with cutaneous lupus erythematosus and membranous glomerulonephritis. Given list is:  JAK2,  IL6, HLA-DQA1,  HNF1B, ZEB2",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""cutaneous lupus erythematosus"", ""membranous glomerulonephritis""]","[""cutaneous lupus erythematosus"", ""membranous glomerulonephritis""]",True,3069
+"Out of the given list, which Gene is associated with cutaneous lupus erythematosus and autoimmune hepatitis. Given list is:  FGFR2,  TERT, HLA-DQA1, IL6,  HLA-DQB1",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""cutaneous lupus erythematosus"", ""autoimmune hepatitis""]","[""cutaneous lupus erythematosus"", ""autoimmune hepatitis""]",True,2358
+"Out of the given list, which Gene is associated with cutaneous lupus erythematosus and immunoglobulin alpha deficiency. Given list is: DTNB,  IL10,  TNXB,  FAM13A, HLA-DQA1",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""cutaneous lupus erythematosus"", ""immunoglobulin alpha deficiency""]","[""cutaneous lupus erythematosus"", ""immunoglobulin alpha deficiency""]",True,3501
+"Out of the given list, which Gene is associated with cutaneous lupus erythematosus and collagenous colitis. Given list is:  MUC5B,  DLEU7,  BRCA2, HLA-DQA1, THADA",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""cutaneous lupus erythematosus"", ""collagenous colitis""]","[""cutaneous lupus erythematosus"", ""collagenous colitis""]",True,1661
+"Out of the given list, which Gene is associated with cutaneous lupus erythematosus and cervix carcinoma. Given list is: PRX,  CDK8,  HIP1, HLA-DQA1,  RAD51B",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""cutaneous lupus erythematosus"", ""cervix carcinoma""]","[""cutaneous lupus erythematosus"", ""cervix carcinoma""]",True,4839
+"Out of the given list, which Gene is associated with systemic scleroderma and myositis. Given list is:  HLA-DPB1, STAT4,  UGT1A9, HLA-DQA1,  TNRC6B",STAT4,"```json
+{
+  ""answer"": ""STAT4""
+}
+```","[""systemic scleroderma"", ""myositis""]","[""systemic scleroderma"", ""myositis""]",True,8119
+"Out of the given list, which Gene is associated with systemic scleroderma and Sjogren's syndrome. Given list is:  KITLG, STAT4, SLC14A2,  COL22A1,  TDP2",STAT4,"```json
+{
+  ""answer"": ""STAT4""
+}
+```","[""systemic scleroderma"", ""Sjogren's syndrome""]","[""systemic scleroderma"", ""Sjogren's syndrome""]",True,6097
+"Out of the given list, which Gene is associated with childhood type dermatomyositis and dermatomyositis. Given list is: FTO,  PLA2G6,  ATP2B1, GSDMB,  BRCA2",GSDMB,"```json
+{
+  ""answer"": ""None""
+}
+```","[""childhood type dermatomyositis"", ""dermatomyositis""]","[""childhood type dermatomyositis"", ""dermatomyositis""]",False,4402
+"Out of the given list, which Gene is associated with central nervous system cancer and interstitial lung disease. Given list is:  ADGRV1,  TENM2, TERT, LRMDA,  CCDC33",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""central nervous system cancer"", ""interstitial lung disease""]","[""central nervous system cancer"", ""interstitial lung disease""]",True,11867
+"Out of the given list, which Gene is associated with central nervous system cancer and triple-receptor negative breast cancer. Given list is:  SLC17A4,  KITLG,  CAPN14, CACNA2D1, TERT",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""central nervous system cancer"", ""triple-receptor negative breast cancer""]","[""central nervous system cancer"", ""triple-receptor negative breast cancer""]",True,7048
+"Out of the given list, which Gene is associated with central nervous system cancer and idiopathic pulmonary fibrosis. Given list is: TERT,  MORC4,  DMRT1, GRAMD1B,  GTF2I",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""central nervous system cancer"", ""idiopathic pulmonary fibrosis""]","[""central nervous system cancer"", ""idiopathic pulmonary fibrosis""]",True,9758
+"Out of the given list, which Gene is associated with central nervous system cancer and myeloproliferative neoplasm. Given list is: TERT,  NOD2, HLA-DQB1,  SAMM50,  SFRP4",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""central nervous system cancer"", ""myeloproliferative neoplasm""]","[""central nervous system cancer"", ""myeloproliferative neoplasm""]",True,7505
+"Out of the given list, which Gene is associated with central nervous system cancer and estrogen-receptor negative breast cancer. Given list is:  BABAM1,  ABO, TERT, PHACTR1,  DTNB",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""central nervous system cancer"", ""estrogen-receptor negative breast cancer""]","[""central nervous system cancer"", ""estrogen-receptor negative breast cancer""]",True,8530
+"Out of the given list, which Gene is associated with central nervous system cancer and lung adenocarcinoma. Given list is:  ADGRG6,  CDKAL1, TERT,  HLA-DPA1, BRCA2",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""central nervous system cancer"", ""lung adenocarcinoma""]","[""central nervous system cancer"", ""lung adenocarcinoma""]",True,12999
+"Out of the given list, which Gene is associated with central nervous system cancer and lung carcinoma. Given list is: MYBPC3,  GCKR,  STAT4, TERT,  BTN2A1",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""central nervous system cancer"", ""lung carcinoma""]","[""central nervous system cancer"", ""lung carcinoma""]",True,12474
+"Out of the given list, which Gene is associated with opiate dependence and lung small cell carcinoma. Given list is: IL23R,  HLA-DQB2, ADGRV1,  DLEU7,  RBFOX1",ADGRV1,"```json
+{
+  ""answer"": ""ADGRV1""
+}
+```","[""opiate dependence"", ""lung small cell carcinoma""]","[""opiate dependence"", ""lung small cell carcinoma""]",True,5677
+"Out of the given list, which Gene is associated with opiate dependence and cervix carcinoma. Given list is:  SCN1A, ADGRV1,  AHR, THADA,  CASZ1",ADGRV1,"```json
+{
+  ""answer"": ""ADGRV1""
+}
+```","[""opiate dependence"", ""cervix carcinoma""]","[""opiate dependence"", ""cervix carcinoma""]",True,6031
+"Out of the given list, which Gene is associated with estrogen-receptor negative breast cancer and interstitial lung disease. Given list is:  FAM227B,  PTPN22,  PSCA, ABO, TERT",TERT,"```json
+{
+  ""answer"": ""PTPN22""
+}
+```","[""estrogen-receptor negative breast cancer"", ""interstitial lung disease""]","[""estrogen-receptor negative breast cancer"", ""interstitial lung disease""]",True,7940
+"Out of the given list, which Gene is associated with estrogen-receptor negative breast cancer and triple-receptor negative breast cancer. Given list is: TRAF3IP2,  HBB, TERT,  HOXD3,  ATP2B1",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""estrogen-receptor negative breast cancer"", ""triple-receptor negative breast cancer""]","[""estrogen-receptor negative breast cancer"", ""triple-receptor negative breast cancer""]",True,2970
+"Out of the given list, which Gene is associated with estrogen-receptor negative breast cancer and idiopathic pulmonary fibrosis. Given list is:  IL23R,  BTBD9,  SFRP4, PHGDH, TERT",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""estrogen-receptor negative breast cancer"", ""idiopathic pulmonary fibrosis""]","[""estrogen-receptor negative breast cancer"", ""idiopathic pulmonary fibrosis""]",True,5714
+"Out of the given list, which Gene is associated with estrogen-receptor negative breast cancer and squamous cell carcinoma. Given list is: BRCA2, CLDN14,  HLA-DPB1,  HLA-DQB1,  MTTP",BRCA2,"```json
+{
+  ""answer"": ""BRCA2""
+}
+```","[""estrogen-receptor negative breast cancer"", ""squamous cell carcinoma""]","[""estrogen-receptor negative breast cancer"", ""squamous cell carcinoma""]",True,8579
+"Out of the given list, which Gene is associated with estrogen-receptor negative breast cancer and myeloproliferative neoplasm. Given list is: TERT,  HLA-DQB2,  BRCA2, GNE,  STAT3",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""estrogen-receptor negative breast cancer"", ""myeloproliferative neoplasm""]","[""estrogen-receptor negative breast cancer"", ""myeloproliferative neoplasm""]",True,3442
+"Out of the given list, which Gene is associated with estrogen-receptor negative breast cancer and central nervous system cancer. Given list is:  FER,  CACNA1D, COL22A1,  TNFSF15, TERT",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""estrogen-receptor negative breast cancer"", ""central nervous system cancer""]","[""estrogen-receptor negative breast cancer"", ""central nervous system cancer""]",True,8529
+"Out of the given list, which Gene is associated with estrogen-receptor negative breast cancer and lung adenocarcinoma. Given list is: SAMD9L,  PTPRD,  DAB2IP,  IL23R, TERT",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""estrogen-receptor negative breast cancer"", ""lung adenocarcinoma""]","[""estrogen-receptor negative breast cancer"", ""lung adenocarcinoma""]",True,8938
+"Out of the given list, which Gene is associated with estrogen-receptor negative breast cancer and lung squamous cell carcinoma. Given list is: BRCA2, SULT1B1,  SPRED2,  CHST11,  CCDC33",BRCA2,"```json
+{
+  ""answer"": ""BRCA2""
+}
+```","[""estrogen-receptor negative breast cancer"", ""lung squamous cell carcinoma""]","[""estrogen-receptor negative breast cancer"", ""lung squamous cell carcinoma""]",True,9019
+"Out of the given list, which Gene is associated with estrogen-receptor negative breast cancer and lung carcinoma. Given list is:  ABCG2,  GATA3,  TP53, TERT, PLA2G6",TERT,"```json
+{
+  ""answer"": ""BRCA2""
+}
+```","[""estrogen-receptor negative breast cancer"", ""lung carcinoma""]","[""estrogen-receptor negative breast cancer"", ""lung carcinoma""]",True,8517
+"Out of the given list, which Gene is associated with dermatomyositis and pulmonary hypertension. Given list is: TG, HLA-DPA1,  PNPLA3,  ZFPM2,  UMOD",HLA-DPA1,"```json
+{
+  ""answer"": ""HLA-DPA1""
+}
+```","[""dermatomyositis"", ""pulmonary hypertension""]","[""dermatomyositis"", ""pulmonary hypertension""]",True,8071
+"Out of the given list, which Gene is associated with dermatomyositis and childhood type dermatomyositis. Given list is: GSDMB,  HLA-DQA1,  ADH1B,  POU5F1B, HLA-B",GSDMB,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""dermatomyositis"", ""childhood type dermatomyositis""]","[""dermatomyositis"", ""childhood type dermatomyositis""]",False,4337
+"Out of the given list, which Gene is associated with esophagus adenocarcinoma and Barrett's esophagus. Given list is:  TERT, HLA-DQB2,  EPDR1,  PNPLA3, CRTC1",CRTC1,"```json
+{
+  ""answer"": ""CRTC1""
+}
+```","[""esophagus adenocarcinoma"", ""Barrett's esophagus""]","[""esophagus adenocarcinoma"", ""Barrett's esophagus""]",True,3786
+"Out of the given list, which Gene is associated with kidney disease and age related macular degeneration. Given list is: CFH,  MUC5B,  DAB2IP,  BTN2A1, ADH1B",CFH,"```json
+{
+  ""answer"": ""CFH""
+}
+```","[""kidney disease"", ""age related macular degeneration""]","[""kidney disease"", ""age related macular degeneration""]",True,9070
+"Out of the given list, which Gene is associated with kidney disease and Kuhnt-Junius degeneration. Given list is: CFH,  HLA-DQB2,  DNMT3A,  TNNT2, GATA3",CFH,"```json
+{
+  ""answer"": ""CFH""
+}
+```","[""kidney disease"", ""Kuhnt-Junius degeneration""]","[""kidney disease"", ""Kuhnt-Junius degeneration""]",True,8162
+"Out of the given list, which Gene is associated with anterior uveitis and ankylosing spondylitis. Given list is:  SYT14, TNFSF15,  UGT1A8,  HBB, ERAP1",ERAP1,"```json
+{
+  ""answer"": ""ERAP1""
+}
+```","[""anterior uveitis"", ""ankylosing spondylitis""]","[""anterior uveitis"", ""ankylosing spondylitis""]",True,7310
+"Out of the given list, which Gene is associated with dilated cardiomyopathy and hypertrophic cardiomyopathy. Given list is:  TLR1,  IL23R, HLA-B, MYH7,  HLA-DQA1",MYH7,"```json
+{
+  ""answer"": ""MYH7""
+}
+```","[""dilated cardiomyopathy"", ""hypertrophic cardiomyopathy""]","[""dilated cardiomyopathy"", ""hypertrophic cardiomyopathy""]",True,13571
+"Out of the given list, which Gene is associated with pancreatic carcinoma and malaria. Given list is:  HLA-DQA1,  CACNA1S, KAT2B, ABO,  ATXN2",ABO,"```json
+{
+  ""answer"": ""ABO""
+}
+```","[""pancreatic carcinoma"", ""malaria""]","[""pancreatic carcinoma"", ""malaria""]",True,7883
+"Out of the given list, which Gene is associated with pancreatic carcinoma and oral cavity cancer. Given list is:  GCKR, CLPTM1L,  CHST11, CRTC1,  COL22A1",CLPTM1L,"```json
+{
+  ""answer"": ""CLPTM1L""
+}
+```","[""pancreatic carcinoma"", ""oral cavity cancer""]","[""pancreatic carcinoma"", ""oral cavity cancer""]",True,5928
+"Out of the given list, which Gene is associated with pancreatic carcinoma and duodenal ulcer. Given list is: ABO,  CRTC1, CACNB2,  PSCA,  CDK8",ABO,"```json
+{
+  ""answer"": ""ABO""
+}
+```","[""pancreatic carcinoma"", ""duodenal ulcer""]","[""pancreatic carcinoma"", ""duodenal ulcer""]",True,7156
+"Out of the given list, which Gene is associated with cervix carcinoma and membranous glomerulonephritis. Given list is: HLA-DQA1,  WNT4,  TNIP1, CAPN14,  DTNB",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""cervix carcinoma"", ""membranous glomerulonephritis""]","[""cervix carcinoma"", ""membranous glomerulonephritis""]",True,6037
+"Out of the given list, which Gene is associated with cervix carcinoma and lung small cell carcinoma. Given list is:  TLR1,  SYT14,  VAV3, BTN2A1, ADGRV1",ADGRV1,"```json
+{
+  ""answer"": ""ADGRV1""
+}
+```","[""cervix carcinoma"", ""lung small cell carcinoma""]","[""cervix carcinoma"", ""lung small cell carcinoma""]",True,7384
+"Out of the given list, which Gene is associated with cervix carcinoma and autoimmune hepatitis. Given list is: CHST11,  FAT3,  IL6,  ERAP1, HLA-DQA1",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""cervix carcinoma"", ""autoimmune hepatitis""]","[""cervix carcinoma"", ""autoimmune hepatitis""]",True,5434
+"Out of the given list, which Gene is associated with cervix carcinoma and immunoglobulin alpha deficiency. Given list is: SAMD9L,  CDK8, HLA-DQA1,  CFH,  PRKN",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""cervix carcinoma"", ""immunoglobulin alpha deficiency""]","[""cervix carcinoma"", ""immunoglobulin alpha deficiency""]",True,6612
+"Out of the given list, which Gene is associated with cervix carcinoma and collagenous colitis. Given list is: FAM227B,  HLA-B, HLA-DQA1,  CDKAL1,  PNPLA3",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""cervix carcinoma"", ""collagenous colitis""]","[""cervix carcinoma"", ""collagenous colitis""]",True,4781
+"Out of the given list, which Gene is associated with cervix carcinoma and cutaneous lupus erythematosus. Given list is:  PRKN, HLA-DPA1,  VAV3,  RBFOX1, HLA-DQA1",HLA-DQA1,"```json
+{
+  ""answer"": ""HLA-DQA1""
+}
+```","[""cervix carcinoma"", ""cutaneous lupus erythematosus""]","[""cervix carcinoma"", ""cutaneous lupus erythematosus""]",True,4915
+"Out of the given list, which Gene is associated with cervix carcinoma and opiate dependence. Given list is: HYKK,  HOXD3,  HLA-DQA1, ADGRV1,  BRCA2",ADGRV1,"```json
+{
+  ""answer"": ""ADGRV1""
+}
+```","[""cervix carcinoma"", ""opiate dependence""]","[""cervix carcinoma"", ""opiate dependence""]",True,6066
+"Out of the given list, which Gene is associated with Hodgkin's lymphoma, nodular sclerosis and Hodgkin's lymphoma. Given list is: HLA-DQB2,  FADS2, GATA3,  TM6SF2,  CFH",GATA3,"```json
+{
+  ""answer"": ""GATA3""
+}
+```","[""Hodgkin's lymphoma, nodular sclerosis"", ""Hodgkin's lymphoma""]","[""Hodgkin's lymphoma, nodular sclerosis"", ""Hodgkin's lymphoma""]",True,4642
+"Out of the given list, which Gene is associated with Sjogren's syndrome and myositis. Given list is:  HLA-DQA1,  KIT,  TERT, STAT4, TERT",STAT4,"```json
+{
+  ""answer"": ""STAT4""
+}
+```","[""Sjogren's syndrome"", ""myositis""]","[""Sjogren's syndrome"", ""myositis""]",True,6025
+"Out of the given list, which Gene is associated with Sjogren's syndrome and systemic scleroderma. Given list is:  BTN3A1,  HLA-DQB1, JAK2,  TGM2, STAT4",STAT4,"```json
+{
+  ""answer"": ""STAT4""
+}
+```","[""Sjogren's syndrome"", ""systemic scleroderma""]","[""Sjogren's syndrome"", ""systemic scleroderma""]",True,6177
+"Out of the given list, which Gene is associated with Crohn's disease and inflammatory bowel disease. Given list is:  HBB, TNRC18, IL23R,  RP1,  LOXL1",IL23R,"```json
+{
+  ""answer"": ""IL23R""
+}
+```","[""Crohn's disease"", ""inflammatory bowel disease""]","[""Crohn's disease"", ""inflammatory bowel disease""]",False,13160
+"Out of the given list, which Gene is associated with Crohn's disease and ankylosing spondylitis. Given list is:  YLPM1,  CHEK2,  ZEB2, HLA-DQA1, IL23R",IL23R,"```json
+{
+  ""answer"": ""IL23R""
+}
+```","[""Crohn's disease"", ""ankylosing spondylitis""]","[""Crohn's disease"", ""ankylosing spondylitis""]",True,11014
+"Out of the given list, which Gene is associated with Crohn's disease and ulcerative colitis. Given list is:  CAPN14,  LPP,  UMPS, RBFOX1, IL23R",IL23R,"```json
+{
+  ""answer"": ""IL23R""
+}
+```","[""Crohn's disease"", ""ulcerative colitis""]","[""Crohn's disease"", ""ulcerative colitis""]",True,12990
+"Out of the given list, which Gene is associated with urticaria and male breast cancer. Given list is:  TGM2,  TENM2,  HLA-B, RAD51B, GSDMB",RAD51B,"```json
+{
+  ""answer"": ""RAD51B""
+}
+```","[""urticaria"", ""male breast cancer""]","[""urticaria"", ""male breast cancer""]",True,3383
+"Out of the given list, which Gene is associated with allergic rhinitis and psoriasis. Given list is:  MYH7,  ADH1B, MYH7, HLA-B,  PKNOX2",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""allergic rhinitis"", ""psoriasis""]","[""allergic rhinitis"", ""psoriasis""]",True,13562
+"Out of the given list, which Gene is associated with allergic rhinitis and limited scleroderma. Given list is: SNCA,  HLA-DQB1, TLR1,  EPDR1,  SHTN1",TLR1,"```json
+{
+  ""answer"": ""HLA-DQB1""
+}
+```","[""allergic rhinitis"", ""limited scleroderma""]","[""allergic rhinitis"", ""limited scleroderma""]",True,7610
+"Out of the given list, which Gene is associated with allergic rhinitis and Takayasu's arteritis. Given list is:  MORC4, STN1,  ABO, HLA-B,  PNPLA3",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""allergic rhinitis"", ""Takayasu's arteritis""]","[""allergic rhinitis"", ""Takayasu's arteritis""]",True,10143
+"Out of the given list, which Gene is associated with allergic rhinitis and myelodysplastic syndrome. Given list is:  TRAF3IP2,  FADS1, SHTN1,  ATXN2, HLA-B",HLA-B,"```json
+{
+  ""answer"": ""ATXN2""
+}
+```","[""allergic rhinitis"", ""myelodysplastic syndrome""]","[""allergic rhinitis"", ""myelodysplastic syndrome""]",True,11691
+"Out of the given list, which Gene is associated with allergic rhinitis and herpes zoster. Given list is:  CHST11, HLA-B,  HLA-DQB1, RELN,  TP53",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""allergic rhinitis"", ""herpes zoster""]","[""allergic rhinitis"", ""herpes zoster""]",True,10781
+"Out of the given list, which Gene is associated with allergic rhinitis and diffuse large B-cell lymphoma. Given list is: HLA-B,  CACNA1A,  TERT,  EPDR1, ATXN2",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""allergic rhinitis"", ""diffuse large B-cell lymphoma""]","[""allergic rhinitis"", ""diffuse large B-cell lymphoma""]",True,10642
+"Out of the given list, which Gene is associated with allergic rhinitis and psoriatic arthritis. Given list is: HLA-B,  FAM227B,  RP1, FTO,  KIF1B",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""allergic rhinitis"", ""psoriatic arthritis""]","[""allergic rhinitis"", ""psoriatic arthritis""]",True,10224
+"Out of the given list, which Gene is associated with marginal zone lymphoma and diffuse large B-cell lymphoma. Given list is: FHOD3,  PBX2,  RP1, KALRN,  AHR",KALRN,"```json
+{
+  ""answer"": ""BTNL2""
+}
+```","[""marginal zone lymphoma"", ""diffuse large B-cell lymphoma""]","[""marginal zone lymphoma"", ""diffuse large B-cell lymphoma""]",False,5576
+"Out of the given list, which Gene is associated with diffuse large B-cell lymphoma and psoriasis. Given list is:  ERAP1, CLPTM1L,  ADGRG6, HLA-B,  MST1",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""diffuse large B-cell lymphoma"", ""psoriasis""]","[""diffuse large B-cell lymphoma"", ""psoriasis""]",True,11333
+"Out of the given list, which Gene is associated with diffuse large B-cell lymphoma and Takayasu's arteritis. Given list is:  GTF2I,  HLA-DQA1, HLA-B,  CRTC1, RORA",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""diffuse large B-cell lymphoma"", ""Takayasu's arteritis""]","[""diffuse large B-cell lymphoma"", ""Takayasu's arteritis""]",True,7613
+"Out of the given list, which Gene is associated with diffuse large B-cell lymphoma and myelodysplastic syndrome. Given list is:  IL23R,  TERT, HLA-B, HLA-DQA1,  TNXB",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""diffuse large B-cell lymphoma"", ""myelodysplastic syndrome""]","[""diffuse large B-cell lymphoma"", ""myelodysplastic syndrome""]",True,9316
+"Out of the given list, which Gene is associated with diffuse large B-cell lymphoma and herpes zoster. Given list is:  SNCA,  CDKAL1,  HLA-DQA1, HLA-B, RBFOX1",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""diffuse large B-cell lymphoma"", ""herpes zoster""]","[""diffuse large B-cell lymphoma"", ""herpes zoster""]",True,8628
+"Out of the given list, which Gene is associated with diffuse large B-cell lymphoma and allergic rhinitis. Given list is:  IL2RA,  SLC14A2, HLA-B,  TNFSF13, ZEB2",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""diffuse large B-cell lymphoma"", ""allergic rhinitis""]","[""diffuse large B-cell lymphoma"", ""allergic rhinitis""]",True,10568
+"Out of the given list, which Gene is associated with diffuse large B-cell lymphoma and marginal zone lymphoma. Given list is:  HLA-DPA1, VAV3, KALRN,  IL12RB2,  WNT10A",KALRN,"```json
+{
+  ""answer"": ""HLA-DPA1""
+}
+```","[""diffuse large B-cell lymphoma"", ""marginal zone lymphoma""]","[""diffuse large B-cell lymphoma"", ""marginal zone lymphoma""]",False,5525
+"Out of the given list, which Gene is associated with diffuse large B-cell lymphoma and psoriatic arthritis. Given list is:  ARMS2, RORA,  TLR1,  ADH1B, HLA-B",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""diffuse large B-cell lymphoma"", ""psoriatic arthritis""]","[""diffuse large B-cell lymphoma"", ""psoriatic arthritis""]",True,7720
+"Out of the given list, which Gene is associated with lung adenocarcinoma and interstitial lung disease. Given list is: TERT,  YLPM1, FTO,  SHTN1,  IL23R",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""lung adenocarcinoma"", ""interstitial lung disease""]","[""lung adenocarcinoma"", ""interstitial lung disease""]",True,12477
+"Out of the given list, which Gene is associated with lung adenocarcinoma and triple-receptor negative breast cancer. Given list is: BTBD9,  NTM,  RP1, TERT,  CASZ1",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""lung adenocarcinoma"", ""triple-receptor negative breast cancer""]","[""lung adenocarcinoma"", ""triple-receptor negative breast cancer""]",True,7444
+"Out of the given list, which Gene is associated with lung adenocarcinoma and idiopathic pulmonary fibrosis. Given list is:  SLC14A2,  SLC14A2,  MTTP, PSCA, TERT",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""lung adenocarcinoma"", ""idiopathic pulmonary fibrosis""]","[""lung adenocarcinoma"", ""idiopathic pulmonary fibrosis""]",True,10227
+"Out of the given list, which Gene is associated with lung adenocarcinoma and myeloproliferative neoplasm. Given list is:  TG, CACNB2,  PRKAA1, TERT,  CACNA1S",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""lung adenocarcinoma"", ""myeloproliferative neoplasm""]","[""lung adenocarcinoma"", ""myeloproliferative neoplasm""]",True,7893
+"Out of the given list, which Gene is associated with lung adenocarcinoma and central nervous system cancer. Given list is:  POU5F1B,  SCN1A,  STAT4, TERT, BTNL2",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""lung adenocarcinoma"", ""central nervous system cancer""]","[""lung adenocarcinoma"", ""central nervous system cancer""]",True,12732
+"Out of the given list, which Gene is associated with lung adenocarcinoma and estrogen-receptor negative breast cancer. Given list is: JRK,  PLG,  PNPLA3, TERT,  IL23R",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""lung adenocarcinoma"", ""estrogen-receptor negative breast cancer""]","[""lung adenocarcinoma"", ""estrogen-receptor negative breast cancer""]",False,8954
+"Out of the given list, which Gene is associated with lung adenocarcinoma and lung carcinoma. Given list is: TERT, IL23R,  PHACTR1,  SLC2A9,  JRK",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""lung adenocarcinoma"", ""lung carcinoma""]","[""lung adenocarcinoma"", ""lung carcinoma""]",True,12995
+"Out of the given list, which Gene is associated with psoriatic arthritis and psoriasis. Given list is: HLA-B,  DAB2IP,  TYR,  FTO, FAT3",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""psoriatic arthritis"", ""psoriasis""]","[""psoriatic arthritis"", ""psoriasis""]",True,10980
+"Out of the given list, which Gene is associated with psoriatic arthritis and Takayasu's arteritis. Given list is:  TMC7, HLA-B,  SLC2A9, PCDH7,  PHGDH",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""psoriatic arthritis"", ""Takayasu's arteritis""]","[""psoriatic arthritis"", ""Takayasu's arteritis""]",True,7185
+"Out of the given list, which Gene is associated with psoriatic arthritis and myelodysplastic syndrome. Given list is:  EPDR1, HLA-B,  SFRP4,  PNPLA3, ARMS2",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""psoriatic arthritis"", ""myelodysplastic syndrome""]","[""psoriatic arthritis"", ""myelodysplastic syndrome""]",True,8888
+"Out of the given list, which Gene is associated with psoriatic arthritis and herpes zoster. Given list is:  NANOS1,  TLR1,  NTM, HLA-B, SCN1A",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""psoriatic arthritis"", ""herpes zoster""]","[""psoriatic arthritis"", ""herpes zoster""]",True,8102
+"Out of the given list, which Gene is associated with psoriatic arthritis and allergic rhinitis. Given list is:  RP1,  STAT4, C5AR1,  TENM2, HLA-B",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""psoriatic arthritis"", ""allergic rhinitis""]","[""psoriatic arthritis"", ""allergic rhinitis""]",True,10179
+"Out of the given list, which Gene is associated with psoriatic arthritis and diffuse large B-cell lymphoma. Given list is:  HLA-DQB1, ABCG2,  PTK2B, HLA-B,  RP1",HLA-B,"```json
+{
+  ""answer"": ""HLA-B""
+}
+```","[""psoriatic arthritis"", ""diffuse large B-cell lymphoma""]","[""psoriatic arthritis"", ""diffuse large B-cell lymphoma""]",True,7752
+"Out of the given list, which Gene is associated with lung squamous cell carcinoma and squamous cell carcinoma. Given list is: DTNB, BRCA2,  CCDC33,  IGF1R,  XBP1",BRCA2,"```json
+{
+  ""answer"": ""BRCA2""
+}
+```","[""lung squamous cell carcinoma"", ""squamous cell carcinoma""]","[""lung squamous cell carcinoma"", ""squamous cell carcinoma""]",True,13075
+"Out of the given list, which Gene is associated with lung squamous cell carcinoma and estrogen-receptor negative breast cancer. Given list is:  STAT4, CACNA2D1,  KIF1B,  ATXN2, BRCA2",BRCA2,"```json
+{
+  ""answer"": ""BRCA2""
+}
+```","[""lung squamous cell carcinoma"", ""estrogen-receptor negative breast cancer""]","[""lung squamous cell carcinoma"", ""estrogen-receptor negative breast cancer""]",True,9018
+"Out of the given list, which Gene is associated with lung carcinoma and interstitial lung disease. Given list is:  ATXN2, TERT, FAM227B,  ALDH1A2,  KALRN",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""lung carcinoma"", ""interstitial lung disease""]","[""lung carcinoma"", ""interstitial lung disease""]",True,11967
+"Out of the given list, which Gene is associated with lung carcinoma and triple-receptor negative breast cancer. Given list is: TERT, SLC2A9,  MYBPC3,  HLA-DQA1,  WNT10A",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""lung carcinoma"", ""triple-receptor negative breast cancer""]","[""lung carcinoma"", ""triple-receptor negative breast cancer""]",True,7039
+"Out of the given list, which Gene is associated with lung carcinoma and idiopathic pulmonary fibrosis. Given list is:  PRKAG2,  YLPM1, TERT, LOXL1,  HLA-DQB1",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""lung carcinoma"", ""idiopathic pulmonary fibrosis""]","[""lung carcinoma"", ""idiopathic pulmonary fibrosis""]",True,9874
+"Out of the given list, which Gene is associated with lung carcinoma and myeloproliferative neoplasm. Given list is: TERT, MST1,  OPTN,  TNRC18,  PSCA",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""lung carcinoma"", ""myeloproliferative neoplasm""]","[""lung carcinoma"", ""myeloproliferative neoplasm""]",True,7460
+"Out of the given list, which Gene is associated with lung carcinoma and central nervous system cancer. Given list is:  C9,  GNE,  CDKAL1, TERT, PTPN22",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""lung carcinoma"", ""central nervous system cancer""]","[""lung carcinoma"", ""central nervous system cancer""]",True,12516
+"Out of the given list, which Gene is associated with lung carcinoma and estrogen-receptor negative breast cancer. Given list is:  SAMD9L,  BTNL2, TERT, TERT,  STAT4",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""lung carcinoma"", ""estrogen-receptor negative breast cancer""]","[""lung carcinoma"", ""estrogen-receptor negative breast cancer""]",True,8502
+"Out of the given list, which Gene is associated with lung carcinoma and lung adenocarcinoma. Given list is:  RP1, RBFOX1,  TP53,  PRKAG2, TERT",TERT,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""lung carcinoma"", ""lung adenocarcinoma""]","[""lung carcinoma"", ""lung adenocarcinoma""]",True,12985
+"Out of the given list, which Gene is associated with endometrial cancer and sclerosing cholangitis. Given list is: ATXN2,  FBN1,  STAT3, ADGRG6,  ATG5",ATXN2,"```json
+{
+  ""answer"": ""ATXN2""
+}
+```","[""endometrial cancer"", ""sclerosing cholangitis""]","[""endometrial cancer"", ""sclerosing cholangitis""]",True,12929
+"Out of the given list, which Gene is associated with uveal melanoma and liver cirrhosis. Given list is:  PRX, CACNA2D1, GTF2I,  ADGRV1,  TERT",CACNA2D1,"```json
+{
+  ""answer"": ""TERT""
+}
+```","[""uveal melanoma"", ""liver cirrhosis""]","[""uveal melanoma"", ""liver cirrhosis""]",False,7981
+"Out of the given list, which Gene is associated with uveal melanoma and head and neck cancer. Given list is:  USHBP1,  BARD1, GNE, CACNA2D1,  SAMM50",CACNA2D1,"```json
+{
+  ""answer"": ""MIR34A""
+}
+```","[""uveal melanoma"", ""head and neck cancer""]","[""uveal melanoma"", ""head and neck cancer""]",False,8100
+"Out of the given list, which Gene is associated with gastric fundus cancer and duodenal ulcer. Given list is:  GSDMB, PSCA, CDKAL1,  EML4,  ADH1B",PSCA,"```json
+{
+  ""answer"": ""PSCA""
+}
+```","[""gastric fundus cancer"", ""duodenal ulcer""]","[""gastric fundus cancer"", ""duodenal ulcer""]",True,3163
+"Out of the given list, which Gene is associated with gastric fundus cancer and atrophic gastritis. Given list is: PSCA,  PLG, IL23R,  ABO,  RP1",PSCA,"```json
+{
+  ""answer"": ""PSCA""
+}
+```","[""gastric fundus cancer"", ""atrophic gastritis""]","[""gastric fundus cancer"", ""atrophic gastritis""]",True,2275
+"Out of the given list, which Variant is associated with breast carcinoma and male breast cancer. Given list is:  rs11651755, rs9271588,  rs2472493, rs3803662,  rs4459895",rs3803662,"```json
+{
+  ""answer"": ""rs3803662""
+}
+```","[""breast carcinoma"", ""male breast cancer""]","[""breast carcinoma"", ""male breast cancer""]",True,8260
+"Out of the given list, which Variant is associated with abdominal aortic aneurysm and thoracic aortic aneurysm. Given list is:  rs11675342, rs595244, rs3018362,  rs11651755,  rs1709393",rs595244,"```json
+{
+  ""answer"": ""rs3018362""
+}
+```","[""abdominal aortic aneurysm"", ""thoracic aortic aneurysm""]","[""abdominal aortic aneurysm"", ""thoracic aortic aneurysm""]",False,8385
+"Out of the given list, which Variant is associated with Kawasaki disease and inflammatory bowel disease. Given list is: rs573872,  rs2072499,  rs1333040, rs1801274,  rs3757318",rs1801274,"```json
+{
+  ""answer"": ""rs1801274""
+}
+```","[""Kawasaki disease"", ""inflammatory bowel disease""]","[""Kawasaki disease"", ""inflammatory bowel disease""]",True,8913
+"Out of the given list, which Variant is associated with inflammatory bowel disease and Kawasaki disease. Given list is: rs3764147, rs1801274,  rs3814113,  rs479844,  rs13141641",rs1801274,"```json
+{
+  ""answer"": ""rs1801274""
+}
+```","[""inflammatory bowel disease"", ""Kawasaki disease""]","[""inflammatory bowel disease"", ""Kawasaki disease""]",True,8924
+"Out of the given list, which Variant is associated with triple-receptor negative breast cancer and uterine fibroid. Given list is:  rs4459895,  rs8176719, rs115879499, rs78378222,  rs2143571",rs78378222,"```json
+{
+  ""answer"": ""rs78378222""
+}
+```","[""triple-receptor negative breast cancer"", ""uterine fibroid""]","[""triple-receptor negative breast cancer"", ""uterine fibroid""]",True,7417
+"Out of the given list, which Variant is associated with vitiligo and rheumatoid arthritis. Given list is: rs12203592,  rs10103692,  rs78378222, rs2476601,  rs1150757",rs2476601,"```json
+{
+  ""answer"": ""rs2476601""
+}
+```","[""vitiligo"", ""rheumatoid arthritis""]","[""vitiligo"", ""rheumatoid arthritis""]",True,11292
+"Out of the given list, which Variant is associated with male breast cancer and breast carcinoma. Given list is: rs3803662,  rs34574566,  rs1278769, rs16948876,  rs10488631",rs3803662,"```json
+{
+  ""answer"": ""rs3803662""
+}
+```","[""male breast cancer"", ""breast carcinoma""]","[""male breast cancer"", ""breast carcinoma""]",True,8305
+"Out of the given list, which Variant is associated with autoimmune hepatitis and collagenous colitis. Given list is: rs17398575,  rs1975197, rs2187668,  rs6444305,  rs2230199",rs2187668,"```json
+{
+  ""answer"": ""rs2187668""
+}
+```","[""autoimmune hepatitis"", ""collagenous colitis""]","[""autoimmune hepatitis"", ""collagenous colitis""]",True,2211
+"Out of the given list, which Variant is associated with autoimmune hepatitis and cutaneous lupus erythematosus. Given list is: rs2187668, rs11724804,  rs10497394,  rs1801274,  rs6457327",rs2187668,"```json
+{
+  ""answer"": ""rs2187668""
+}
+```","[""autoimmune hepatitis"", ""cutaneous lupus erythematosus""]","[""autoimmune hepatitis"", ""cutaneous lupus erythematosus""]",True,2302
+"Out of the given list, which Variant is associated with ankylosing spondylitis and Crohn's disease. Given list is:  rs219780, rs11209026,  rs1233491, rs1953126,  rs2294008",rs11209026,"```json
+{
+  ""answer"": ""rs11209026""
+}
+```","[""ankylosing spondylitis"", ""Crohn's disease""]","[""ankylosing spondylitis"", ""Crohn's disease""]",True,11147
+"Out of the given list, which Variant is associated with rheumatoid arthritis and vitiligo. Given list is:  rs7176508,  rs11675342,  rs3018362, rs6426833, rs2476601",rs2476601,"```json
+{
+  ""answer"": ""rs2476601""
+}
+```","[""rheumatoid arthritis"", ""vitiligo""]","[""rheumatoid arthritis"", ""vitiligo""]",True,11294
+"Out of the given list, which Variant is associated with collagenous colitis and autoimmune hepatitis. Given list is: rs2187668,  rs6426833, rs6969780,  rs3787184,  rs230540",rs2187668,"```json
+{
+  ""answer"": ""rs2187668""
+}
+```","[""collagenous colitis"", ""autoimmune hepatitis""]","[""collagenous colitis"", ""autoimmune hepatitis""]",True,2265
+"Out of the given list, which Variant is associated with collagenous colitis and cutaneous lupus erythematosus. Given list is: rs2187668, rs975730,  rs17398575,  rs229527,  rs1537377",rs2187668,"```json
+{
+  ""answer"": ""rs2187668""
+}
+```","[""collagenous colitis"", ""cutaneous lupus erythematosus""]","[""collagenous colitis"", ""cutaneous lupus erythematosus""]",True,1684
+"Out of the given list, which Variant is associated with age related macular degeneration and Kuhnt-Junius degeneration. Given list is:  rs7579899, rs3803662,  rs76972608, rs10490924,  rs16948876",rs10490924,"```json
+{
+  ""answer"": ""rs10490924""
+}
+```","[""age related macular degeneration"", ""Kuhnt-Junius degeneration""]","[""age related macular degeneration"", ""Kuhnt-Junius degeneration""]",False,5042
+"Out of the given list, which Variant is associated with Kuhnt-Junius degeneration and age related macular degeneration. Given list is:  rs219780,  rs3197999,  rs4072037, rs6691768, rs10490924",rs10490924,"```json
+{
+  ""answer"": ""rs10490924""
+}
+```","[""Kuhnt-Junius degeneration"", ""age related macular degeneration""]","[""Kuhnt-Junius degeneration"", ""age related macular degeneration""]",False,5044
+"Out of the given list, which Variant is associated with duodenal ulcer and atrophic gastritis. Given list is:  rs1975197, rs2294008,  rs17398575, rs755383,  rs1801274",rs2294008,"```json
+{
+  ""answer"": ""rs2294008""
+}
+```","[""duodenal ulcer"", ""atrophic gastritis""]","[""duodenal ulcer"", ""atrophic gastritis""]",True,3818
+"Out of the given list, which Variant is associated with duodenal ulcer and gastric fundus cancer. Given list is: rs2294008,  rs10490924,  rs2738048, rs711830,  rs167479",rs2294008,"```json
+{
+  ""answer"": ""rs2294008""
+}
+```","[""duodenal ulcer"", ""gastric fundus cancer""]","[""duodenal ulcer"", ""gastric fundus cancer""]",True,3296
+"Out of the given list, which Variant is associated with uterine fibroid and triple-receptor negative breast cancer. Given list is: rs1709393,  rs3118470,  rs1107345, rs78378222,  rs1122171",rs78378222,"```json
+{
+  ""answer"": ""rs1107345""
+}
+```","[""uterine fibroid"", ""triple-receptor negative breast cancer""]","[""uterine fibroid"", ""triple-receptor negative breast cancer""]",False,7411
+"Out of the given list, which Variant is associated with prostate carcinoma and large intestine cancer. Given list is: rs6983267,  rs1150757,  rs3129939, rs12917707,  rs595244",rs6983267,"```json
+{
+  ""answer"": ""rs6983267""
+}
+```","[""prostate carcinoma"", ""large intestine cancer""]","[""prostate carcinoma"", ""large intestine cancer""]",False,9829
+"Out of the given list, which Variant is associated with squamous cell carcinoma and androgenic alopecia. Given list is:  rs10455872, rs1011970,  rs3814113, rs12203592,  rs116264669",rs12203592,"```json
+{
+  ""answer"": ""rs12203592""
+}
+```","[""squamous cell carcinoma"", ""androgenic alopecia""]","[""squamous cell carcinoma"", ""androgenic alopecia""]",True,9821
+"Out of the given list, which Variant is associated with androgenic alopecia and squamous cell carcinoma. Given list is:  rs10273639,  rs334, rs595244,  rs6457327, rs12203592",rs12203592,"```json
+{
+  ""answer"": ""rs12203592""
+}
+```","[""androgenic alopecia"", ""squamous cell carcinoma""]","[""androgenic alopecia"", ""squamous cell carcinoma""]",True,9804
+"Out of the given list, which Variant is associated with sclerosing cholangitis and Crohn's disease. Given list is: rs3197999,  rs59325236,  rs6444305, rs1122171,  rs1314913",rs3197999,"```json
+{
+  ""answer"": ""rs3197999""
+}
+```","[""sclerosing cholangitis"", ""Crohn's disease""]","[""sclerosing cholangitis"", ""Crohn's disease""]",True,13460
+"Out of the given list, which Variant is associated with large intestine cancer and prostate carcinoma. Given list is: rs1107345,  rs59325236,  rs12203592, rs6983267,  rs11675342",rs6983267,"```json
+{
+  ""answer"": ""rs6983267""
+}
+```","[""large intestine cancer"", ""prostate carcinoma""]","[""large intestine cancer"", ""prostate carcinoma""]",False,9833
+"Out of the given list, which Variant is associated with atrophic gastritis and duodenal ulcer. Given list is:  rs4459895,  rs12203592,  rs9275260, rs12524487, rs2294008",rs2294008,"```json
+{
+  ""answer"": ""rs2294008""
+}
+```","[""atrophic gastritis"", ""duodenal ulcer""]","[""atrophic gastritis"", ""duodenal ulcer""]",True,3791
+"Out of the given list, which Variant is associated with atrophic gastritis and gastric fundus cancer. Given list is: rs2294008,  rs9257809,  rs35705950, rs12539707,  rs2738048",rs2294008,"```json
+{
+  ""answer"": ""rs2294008""
+}
+```","[""atrophic gastritis"", ""gastric fundus cancer""]","[""atrophic gastritis"", ""gastric fundus cancer""]",True,2313
+"Out of the given list, which Variant is associated with cutaneous lupus erythematosus and autoimmune hepatitis. Given list is: rs1937450, rs2187668,  rs6010620,  rs2231142,  rs10455872",rs2187668,"```json
+{
+  ""answer"": ""rs2187668""
+}
+```","[""cutaneous lupus erythematosus"", ""autoimmune hepatitis""]","[""cutaneous lupus erythematosus"", ""autoimmune hepatitis""]",True,2343
+"Out of the given list, which Variant is associated with cutaneous lupus erythematosus and collagenous colitis. Given list is:  rs4939827,  rs3197999,  rs3739821, rs2187668, rs1975197",rs2187668,"```json
+{
+  ""answer"": ""rs2187668""
+}
+```","[""cutaneous lupus erythematosus"", ""collagenous colitis""]","[""cutaneous lupus erythematosus"", ""collagenous colitis""]",True,1685
+"Out of the given list, which Variant is associated with central nervous system cancer and lung adenocarcinoma. Given list is: rs7426056, rs2736100,  rs2187668,  rs2107595,  rs7405776",rs2736100,"```json
+{
+  ""answer"": ""rs2736100""
+}
+```","[""central nervous system cancer"", ""lung adenocarcinoma""]","[""central nervous system cancer"", ""lung adenocarcinoma""]",True,13053
+"Out of the given list, which Variant is associated with thoracic aortic aneurysm and abdominal aortic aneurysm. Given list is: rs1642764, rs595244,  rs139606545,  rs12077210,  rs12917707",rs595244,"```json
+{
+  ""answer"": ""rs1642764""
+}
+```","[""thoracic aortic aneurysm"", ""abdominal aortic aneurysm""]","[""thoracic aortic aneurysm"", ""abdominal aortic aneurysm""]",False,8343
+"Out of the given list, which Variant is associated with Crohn's disease and ankylosing spondylitis. Given list is:  rs8077245,  rs11712066, rs11209026,  rs10830962, rs6010620",rs11209026,"```json
+{
+  ""answer"": ""rs11209026""
+}
+```","[""Crohn's disease"", ""ankylosing spondylitis""]","[""Crohn's disease"", ""ankylosing spondylitis""]",True,11149
+"Out of the given list, which Variant is associated with Crohn's disease and sclerosing cholangitis. Given list is:  rs1047891,  rs9268905, rs3197999,  rs1025128, rs4624820",rs3197999,"```json
+{
+  ""answer"": ""rs3197999""
+}
+```","[""Crohn's disease"", ""sclerosing cholangitis""]","[""Crohn's disease"", ""sclerosing cholangitis""]",True,13455
+"Out of the given list, which Variant is associated with lung adenocarcinoma and central nervous system cancer. Given list is:  rs10490924,  rs10830962, rs2736100, rs2391769,  rs9272143",rs2736100,"```json
+{
+  ""answer"": ""rs2736100""
+}
+```","[""lung adenocarcinoma"", ""central nervous system cancer""]","[""lung adenocarcinoma"", ""central nervous system cancer""]",True,13063
+"Out of the given list, which Variant is associated with gastric fundus cancer and duodenal ulcer. Given list is:  rs11759064, rs975730,  rs1150757, rs2294008,  rs7453920",rs2294008,"```json
+{
+  ""answer"": ""rs2294008""
+}
+```","[""gastric fundus cancer"", ""duodenal ulcer""]","[""gastric fundus cancer"", ""duodenal ulcer""]",True,3297
+"Out of the given list, which Variant is associated with gastric fundus cancer and atrophic gastritis. Given list is: rs2294008,  rs2072499,  rs3197999, rs1537377,  rs988958",rs2294008,"```json
+{
+  ""answer"": ""rs2294008""
+}
+```","[""gastric fundus cancer"", ""atrophic gastritis""]","[""gastric fundus cancer"", ""atrophic gastritis""]",True,2307
+"Out of the given list, which Variant is associated with keratinocyte carcinoma""@e and skin sensitivity to sun. Given list is:  rs254020,  rs4625, rs6059655, rs11738191,  rs2963222",rs6059655,"```json
+{
+  ""answer"": ""rs6059655""
+}
+```","[""keratinocyte carcinoma""]","[""keratosis""]",False,4263
+"Out of the given list, which Variant is associated with keratinocyte carcinoma""@e and anti-neutrophil antibody associated vasculitis. Given list is: rs6679677,  rs12187903, rs1333047,  rs11585651,  rs55730499",rs6679677,"```json
+{
+  ""answer"": ""rs55730499""
+}
+```","[""keratinocyte carcinoma"", ""anti-neutrophil antibody associated vasculitis""]","[""keratosis"", ""vasculitis""]",False,7347
+"Out of the given list, which Variant is associated with keratinocyte carcinoma""@e and autoimmune disease. Given list is: rs7936312,  rs325485,  rs13191786, rs72928038,  rs7523907",rs72928038,"```json
+{
+  ""answer"": ""rs72928038""
+}
+```","[""keratinocyte carcinoma"", ""autoimmune disease""]","[""keratosis"", ""autoimmune disease""]",False,8151
+"Out of the given list, which Variant is associated with keratinocyte carcinoma""@e and age-related hearing impairment. Given list is: rs1950829,  rs13263709, rs1126809,  rs34871267,  rs2431108",rs1126809,"```json
+{
+  ""answer"": ""TRPV3""
+}
+```","[""keratinocyte carcinoma"", ""age-related hearing impairment""]","[""keratosis"", ""sensorineural hearing loss""]",False,10337
+"Out of the given list, which Variant is associated with aortic stenosis and large artery stroke. Given list is:  rs34243448, rs1893592,  rs1765871,  rs229541, rs10455872",rs10455872,"```json
+{
+  ""answer"": ""rs10455872""
+}
+```","[""aortic stenosis"", ""large artery stroke""]","[""aortic valve stenosis"", ""artery disease""]",True,5486
+"Out of the given list, which Variant is associated with skin sensitivity to sun and keratinocyte carcinoma""@e. Given list is:  rs1042704, rs6059655,  rs34396849, rs10052804,  rs11747125",rs6059655,"```json
+{
+  ""answer"": ""rs1042704""
+}
+```","[""keratinocyte carcinoma""]","[""keratosis""]",False,4244
+"Out of the given list, which Variant is associated with skin sensitivity to sun and age-related hearing impairment. Given list is:  rs61815704, rs4149909,  rs36001488,  rs1333047, rs1126809",rs1126809,"```json
+{
+  ""answer"": ""rs1126809""
+}
+```","[""skin sensitivity to sun"", ""age-related hearing impairment""]","[""UV-sensitive syndrome"", ""sensorineural hearing loss""]",False,7193
+"Out of the given list, which Variant is associated with anti-neutrophil antibody associated vasculitis and keratinocyte carcinoma""@e. Given list is: rs2812378,  rs17145188,  rs12931267, rs6679677,  rs12413409",rs6679677,"```json
+{
+  ""answer"": ""rs3743841""
+}
+```","[""anti-neutrophil antibody associated vasculitis"", ""keratinocyte carcinoma""]","[""vasculitis"", ""keratosis""]",False,7134
+"Out of the given list, which Variant is associated with anti-neutrophil antibody associated vasculitis and autoimmune disease. Given list is:  rs17293632,  rs2487928, rs429358,  rs6679677, rs6679677",rs6679677,"```json
+{
+  ""answer"": ""rs544276945""
+}
+```","[""anti-neutrophil antibody associated vasculitis"", ""autoimmune disease""]","[""vasculitis"", ""autoimmune disease""]",False,7587
+"Out of the given list, which Variant is associated with autoimmune disease and keratinocyte carcinoma""@e. Given list is:  rs259919, rs10455872,  rs11958220, rs72928038,  rs141343442",rs72928038,"```json
+{
+  ""answer"": ""rs11958220""
+}
+```","[""autoimmune disease"", ""keratinocyte carcinoma""]","[""autoimmune disease"", ""keratosis""]",False,7934
+"Out of the given list, which Variant is associated with autoimmune disease and anti-neutrophil antibody associated vasculitis. Given list is: rs2310752,  rs7528604, rs6679677,  rs34691223,  rs2963222",rs6679677,"```json
+{
+  ""answer"": ""rs544276945""
+}
+```","[""autoimmune disease"", ""anti-neutrophil antibody associated vasculitis""]","[""autoimmune disease"", ""vasculitis""]",False,7591
+"Out of the given list, which Variant is associated with autoimmune disease and atopic asthma. Given list is: rs62324212,  rs10059133,  rs149943,  rs12931267, rs17156671",rs62324212,"```json
+{
+  ""answer"": ""rs10059133""
+}
+```","[""autoimmune disease"", ""atopic asthma""]","[""autoimmune disease"", ""allergic asthma""]",False,5529
+"Out of the given list, which Variant is associated with large artery stroke and aortic stenosis. Given list is: rs10455872,  rs35781323,  rs4615152, rs761934676,  rs11965538",rs10455872,"```json
+{
+  ""answer"": ""rs10455872""
+}
+```","[""large artery stroke"", ""aortic stenosis""]","[""artery disease"", ""aortic valve stenosis""]",True,5487
+"Out of the given list, which Variant is associated with age-related hearing impairment and keratinocyte carcinoma""@e. Given list is:  rs259919, rs2503199,  rs325485, rs1126809,  rs229541",rs1126809,"```json
+{
+  ""answer"": ""rs259919""
+}
+```","[""age-related hearing impairment"", ""keratinocyte carcinoma""]","[""sensorineural hearing loss"", ""keratosis""]",False,10301
+"Out of the given list, which Variant is associated with age-related hearing impairment and skin sensitivity to sun. Given list is: rs1126809,  rs416223, rs12722502,  rs9419958,  rs1333049",rs1126809,"```json
+{
+  ""answer"": ""rs1126809""
+}
+```","[""age-related hearing impairment"", ""skin sensitivity to sun""]","[""sensorineural hearing loss"", ""UV-sensitive syndrome""]",False,7189
+"Out of the given list, which Variant is associated with atopic asthma and autoimmune disease. Given list is: rs2447827,  rs1937455, rs62324212,  rs12205199,  rs4482879",rs62324212,"```json
+{
+  ""answer"": ""rs4482879""
+}
+```","[""atopic asthma"", ""autoimmune disease""]","[""allergic asthma"", ""autoimmune disease""]",False,5571

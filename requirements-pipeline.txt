@@ -1,0 +1,14 @@
+# Minimal, Python 3.10-3.12 compatible dependencies for kg_rag/pipeline
+# (the original requirements.txt pins 2023-era langchain/chromadb and is kept for reference)
+google-genai>=1.0
+sentence-transformers>=2.7
+torch>=2.1
+pandas>=2.0
+numpy>=1.26
+scipy>=1.11
+pyyaml>=6.0
+python-dotenv>=1.0
+tenacity>=8.2
+tqdm>=4.66
+matplotlib>=3.8
+pytest>=7.0

@@ -1,0 +1,11 @@
+{
+  "questions": 306,
+  "gold_disease_matched_to_correct_node_%": 94.8,
+  "answer_present_anywhere_in_matched_nodes_%": 90.2,
+  "answer_in_KG-RAG_pruned_context_%": 86.3,
+  "answer_in_option_aware_context_%": 90.2,
+  "mean_sentences_kgrag": 78.9,
+  "mean_sentences_option_aware": 79.2,
+  "mean_context_chars_text": 4552,
+  "mean_context_chars_json": 6611
+}

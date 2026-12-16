@@ -1,24 +1,15 @@
-import pandas as pd
-import json
+"""Evaluate every <model>_kg_rag_based_mcq_<mode>.csv in this folder.
 
-# Define file paths for the CSV files
-file_path1 = 'data/assignment_results/gemini_1.5_flash_kg_rag_based_mcq_0.csv'
+Reports the assignment's original (strict JSON) accuracy alongside a robust
+accuracy, 95% CIs and McNemar tests vs. the KG-RAG baseline.
 
+    python data/assignment_results/evaluate_gemini.py
+"""
+import sys
+from pathlib import Path
 
-# Load the CSV files into DataFrames
-df1 = pd.read_csv(file_path1)
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from kg_rag.pipeline.evaluate import main  # noqa: E402
 
-# Define a function to check if the correct answer is present in the LLM answer
-def contains_correct_answer(row):
-    try: 
-        return row['correct_answer'] == json.loads(row['llm_answer'].replace('```', '').replace('\n', '').replace('json', '').replace('{{', '{').replace('}}', '}').split('}')[0] + '}')['answer']
-    except:
-        return False
-
-# Apply the function to each row of the DataFrames
-df1['is_correct'] = df1.apply(contains_correct_answer, axis=1)
-
-# Calculate the percentage of correct answers
-correct_rate1 = df1['is_correct'].mean() * 100
-print(f"Correct Answer Rate for {file_path1}: {correct_rate1:.2f}%")
-
+if __name__ == "__main__":
+    main([str(Path(__file__).resolve().parent)] + sys.argv[1:])
