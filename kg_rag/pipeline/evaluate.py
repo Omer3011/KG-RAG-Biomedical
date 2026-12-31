@@ -8,8 +8,10 @@ Two metrics are reported:
   option mentioned), case-insensitive match. The gap between the two shows
   how much "accuracy" is really output-format compliance.
 
-Also reports 95% Wilson intervals and an exact McNemar test of every mode
-against the baseline (paired, same 306 questions).
+Also reports 95% Wilson intervals and two paired tests of every mode against
+the baseline: an exact McNemar test over questions, and an exact sign-flip test
+over disease pairs. BiomixQA asks most pairs in both orders (A,B and B,A), so
+questions are not independent and the pair-level test is the one to trust.
 
     python -m kg_rag.pipeline.evaluate [results_dir]
 """
@@ -19,6 +21,8 @@ import argparse
 import json
 import math
 import re
+from collections import defaultdict
+from fractions import Fraction
 from pathlib import Path
 
 import pandas as pd
@@ -87,6 +91,31 @@ def mcnemar(base: pd.Series, other: pd.Series) -> float:
     return 1.0 if b + c == 0 else binomtest(c, b + c, 0.5).pvalue
 
 
+def pair_keys(questions) -> list:
+    """Unordered disease pair of each question (the question itself if it is not in the benchmark)."""
+    b = pd.read_csv(cfg.path("MCQ_PATH"))
+    pairs = {t: tuple(sorted(p)) for t, p in zip(b.text, zip(b.disease_1, b.disease_2))}
+    return [pairs.get(q, q) for q in questions]
+
+
+def sign_flip_p(diffs, keys) -> float:
+    """Exact two-sided sign-flip test on per-question score differences summed within each key."""
+    totals = defaultdict(Fraction)
+    for d, key in zip(diffs, keys):
+        totals[key] += Fraction(d)
+    scale = math.lcm(*(t.denominator for t in totals.values()))
+    sizes = [abs(int(t * scale)) for t in totals.values() if t]
+    observed = abs(sum(int(t * scale) for t in totals.values()))
+    ways = {0: 1}  # signed sum -> number of sign assignments reaching it
+    for size in sizes:
+        step = defaultdict(int)
+        for total, count in ways.items():
+            step[total + size] += count
+            step[total - size] += count
+        ways = step
+    return sum(c for total, c in ways.items() if abs(total) >= observed) / 2 ** len(sizes)
+
+
 def find_outputs(results_dir: Path) -> dict[int, Path]:
     found = {}
     for mode in MODES:
@@ -120,23 +149,26 @@ def evaluate(results_dir: Path) -> dict:
         if 0 in scored and mode != 0 and len(scored[0]) == n:
             row["delta_vs_baseline"] = round(row["robust_accuracy"] - 100 * scored[0].robust_correct.mean(), 2)
             row["mcnemar_p_vs_baseline"] = round(mcnemar(scored[0].robust_correct, df.robust_correct), 4)
+            diffs = df.robust_correct.astype(int) - scored[0].robust_correct.astype(int)
+            row["pair_level_p_vs_baseline"] = round(sign_flip_p(diffs.tolist(), pair_keys(df.question)), 4)
         summary[mode] = row
     return summary
 
 
 def to_markdown(summary: dict) -> str:
     lines = [
-        "| Mode | Strategy | Accuracy (official) | Accuracy (robust) | 95% CI | Δ vs KG-RAG | McNemar p | Answer in context |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Mode | Strategy | Accuracy (official) | Accuracy (robust) | 95% CI | Δ vs KG-RAG | McNemar p | Pair-level p | Answer in context |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for mode, r in sorted(summary.items()):
         delta = f"{r['delta_vs_baseline']:+.1f}" if "delta_vs_baseline" in r else "–"
         p = str(r.get("mcnemar_p_vs_baseline", "–"))
+        pair_p = str(r.get("pair_level_p_vs_baseline", "–"))
         recall = f"{r['context_answer_recall']:.1f}%" if "context_answer_recall" in r else "–"
         lo, hi = r["robust_ci95"]
         lines.append(
             f"| {mode} | {r['name']} | {r['strict_accuracy']:.1f}% | **{r['robust_accuracy']:.1f}%** | "
-            f"{lo}–{hi} | {delta} | {p} | {recall} |"
+            f"{lo}–{hi} | {delta} | {p} | {pair_p} | {recall} |"
         )
     return "\n".join(lines)
 

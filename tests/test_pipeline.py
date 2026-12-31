@@ -1,9 +1,11 @@
 """Fast unit tests (no network, no embedding models)."""
 import json
+from fractions import Fraction
 
 import pytest
 
-from kg_rag.pipeline.evaluate import extract_answer, strict_is_correct, wilson
+from kg_rag.pipeline.baseline import option_count_score
+from kg_rag.pipeline.evaluate import extract_answer, sign_flip_p, strict_is_correct, wilson
 from kg_rag.pipeline.kg_parse import parse_sentence
 from kg_rag.pipeline.retrieval import NodeContext, Retrieval, parse_entity_response
 from kg_rag.pipeline.strategies import build_context, build_prompt, jsonize, parse_options
@@ -86,3 +88,21 @@ def test_robust_extraction():
 def test_wilson_interval():
     lo, hi = wilson(50, 100)
     assert 0.40 < lo < 0.5 < hi < 0.60
+
+
+def test_sign_flip_sums_within_pairs():
+    # four independent wins: only the all-plus and all-minus assignments are as extreme
+    assert sign_flip_p([1, 1, 1, 1], "abcd") == 2 / 16
+    # the same four wins from two mirrored pairs carry less evidence
+    assert sign_flip_p([1, 1, 1, 1], "aabb") == 2 / 4
+    # a win and a loss inside one pair cancel; no differences at all gives p = 1
+    assert sign_flip_p([1, -1], "aa") == sign_flip_p([0, 0], "ab") == 1.0
+    assert sign_flip_p([Fraction(1, 2), Fraction(1, 3)], "ab") == 2 / 4
+
+
+def test_option_count_baseline():
+    a, b = "Disease x associates Gene HLA-B. Disease x associates Gene DTNB", "Disease y associates Gene HLA-B"
+    assert option_count_score(["HLA-B", "DTNB"], "HLA-B", [a, b]) == 1
+    assert option_count_score(["HLA-B", "DTNB"], "DTNB", [a, b]) == 0
+    assert option_count_score(["HLA-B", "DTNB"], "DTNB", [a]) == Fraction(1, 2)
+    assert option_count_score(["HLA", "BTBD9"], "HLA", [a]) == Fraction(1, 2)  # HLA is not HLA-B

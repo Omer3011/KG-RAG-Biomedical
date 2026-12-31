@@ -1,6 +1,7 @@
 """Build the results figure, update the README results block, and render report/report.pdf.
 
 Inputs : data/assignment_results/metrics.json, retrieval_diagnostics.json,
+         option_count_baseline.json (python -m kg_rag.pipeline.baseline),
          report/report.md (narrative; `{{placeholders}}` are filled from the metrics)
 Outputs: report/accuracy.png, report/report.pdf, README.md (RESULTS block)
 
@@ -27,19 +28,21 @@ LABELS = {0: "KG-RAG (baseline)", 1: "I. JSON context", 2: "II. Prior knowledge"
 INK, INK2, GRID, BLUE, GRAY = "#0b0b0b", "#52514e", "#e4e3df", "#2a78d6", "#a3a29b"
 
 
-def figure(metrics: dict) -> Path:
+def figure(metrics: dict, option_count: dict) -> Path:
     modes = sorted(metrics)
-    acc = [metrics[m]["robust_accuracy"] for m in modes]
-    lo = [a - metrics[m]["robust_ci95"][0] for m, a in zip(modes, acc)]
-    hi = [metrics[m]["robust_ci95"][1] - a for m, a in zip(modes, acc)]
-    fig, ax = plt.subplots(figsize=(7.2, 0.5 * len(modes) + 1.0), dpi=200)
-    y = list(range(len(modes)))[::-1]
-    colors = [GRAY if m == 0 else BLUE for m in modes]
+    bars = [(option_count["accuracy"], option_count["ci95"])]
+    bars += [(metrics[m]["robust_accuracy"], metrics[m]["robust_ci95"]) for m in modes]
+    acc = [a for a, _ in bars]
+    lo = [a - ci[0] for a, ci in bars]
+    hi = [ci[1] - a for a, ci in bars]
+    fig, ax = plt.subplots(figsize=(7.2, 0.5 * len(bars) + 1.0), dpi=200)
+    y = list(range(len(bars)))[::-1]
+    colors = [GRAY] + [GRAY if m == 0 else BLUE for m in modes]
     ax.barh(y, acc, height=0.55, color=colors, zorder=2)
     ax.errorbar(acc, y, xerr=[lo, hi], fmt="none", ecolor=INK2, elinewidth=1, capsize=3, zorder=3)
     for yi, a, h in zip(y, acc, hi):
         ax.text(a + h + 1.0, yi, f"{a:.1f}%", va="center", fontsize=9, color=INK)
-    ax.set_yticks(y, [LABELS[m] for m in modes], fontsize=9, color=INK)
+    ax.set_yticks(y, ["Option count (no answer LLM)"] + [LABELS[m] for m in modes], fontsize=9, color=INK)
     ax.set_xlim(0, 100)
     ax.set_xlabel("Accuracy on 306 BiomixQA MCQs (%) - bars: 95% Wilson CI", fontsize=8.5, color=INK2)
     ax.grid(axis="x", color=GRID, linewidth=0.8, zorder=0)
@@ -56,25 +59,32 @@ def figure(metrics: dict) -> Path:
     return out
 
 
-def fill(template: str, metrics: dict, diag: dict) -> str:
+def fill(template: str, metrics: dict, diag: dict, option_count: dict) -> str:
     values = {f"acc{m}": f"{r['robust_accuracy']:.1f}" for m, r in metrics.items()}
     values.update({f"strict{m}": f"{r['strict_accuracy']:.1f}" for m, r in metrics.items()})
     values.update({f"delta{m}": f"{r.get('delta_vs_baseline', 0):+.1f}" for m, r in metrics.items()})
     values.update({f"p{m}": f"{r.get('mcnemar_p_vs_baseline', 1):.3g}" for m, r in metrics.items()})
     values.update({f"recall{m}": f"{r.get('context_answer_recall', 0):.1f}" for m, r in metrics.items()})
+    values.update({f"pair_p{m}": f"{r.get('pair_level_p_vs_baseline', 1):.2g}" for m, r in metrics.items()})
     values.update({k: str(v) for k, v in diag.items()})
+    values["count_acc"] = f"{option_count['accuracy']:.1f}"
+    for m, r in option_count["modes_vs_option_count"].items():
+        values[f"count_delta{m}"] = f"{r['delta']:+.1f}"
+        values[f"count_p{m}"] = f"{r['pair_level_p']:.2g}"
     values["table"] = to_markdown(metrics)
     values["model"] = metrics[min(metrics)]["file"].split("_kg_rag")[0].replace("_", "-")
     return re.sub(r"\{\{(\w[\w%\-]*)\}\}", lambda m: values.get(m.group(1), m.group(0)), template)
 
 
-def update_readme(metrics: dict, model: str):
+def update_readme(metrics: dict, model: str, option_count: dict):
     best = max((m for m in metrics if m != 0), key=lambda m: metrics[m]["robust_accuracy"])
     block = (
         f"### Results ({model}, 306 questions)\n\n"
         f"![accuracy](report/accuracy.png)\n\n{to_markdown(metrics)}\n\n"
         f"Best variant: **{LABELS[best]}**, {metrics[best]['robust_accuracy']:.1f}% vs "
         f"{metrics[0]['robust_accuracy']:.1f}% for the KG-RAG baseline. "
+        f"A baseline with no answer LLM, which picks the option mentioned by the most matched diseases, "
+        f"scores {option_count['accuracy']:.1f}%. "
         f"The full write-up is in [report/report.pdf](report/report.pdf)."
     )
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -166,11 +176,12 @@ def main():
     diag_path = RESULTS / "retrieval_diagnostics.json"
     diag = json.loads(diag_path.read_text()) if diag_path.exists() else {}
     diag = {re.sub(r"\W", "_", k).strip("_"): v for k, v in diag.items()}
-    img = figure(metrics)
-    md = fill((REPORT / "report.md").read_text(encoding="utf-8"), metrics, diag)
+    option_count = json.loads((RESULTS / "option_count_baseline.json").read_text(encoding="utf-8"))
+    img = figure(metrics, option_count)
+    md = fill((REPORT / "report.md").read_text(encoding="utf-8"), metrics, diag, option_count)
     (REPORT / "report_filled.md").write_text(md, encoding="utf-8")
     md_to_pdf(md, REPORT / "report.pdf", img)
-    update_readme(metrics, metrics[0]["file"].split("_kg_rag")[0].replace("_", "-"))
+    update_readme(metrics, metrics[0]["file"].split("_kg_rag")[0].replace("_", "-"), option_count)
     print("wrote", img, REPORT / "report.pdf")
 
 

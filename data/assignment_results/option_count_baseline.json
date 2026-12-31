@@ -1,0 +1,38 @@
+{
+  "name": "option_count",
+  "n": 306,
+  "accuracy": 87.93,
+  "ci95": [
+    83.8,
+    91.1
+  ],
+  "tied_questions": 51,
+  "modes_vs_option_count": {
+    "0": {
+      "delta": -2.64,
+      "pair_level_p": 0.1408
+    },
+    "1": {
+      "delta": -4.92,
+      "pair_level_p": 0.0035
+    },
+    "2": {
+      "delta": 1.94,
+      "pair_level_p": 0.2365
+    },
+    "3": {
+      "delta": -0.35,
+      "pair_level_p": 0.8139
+    },
+    "4": {
+      "delta": 1.29,
+      "pair_level_p": 0.2434
+    }
+  },
+  "answer_missing_from_matched_nodes": {
+    "total": 30,
+    "both_diseases_matched_exactly": 16,
+    "disease_name_not_in_kg": 14,
+    "other": 0
+  }
+}
