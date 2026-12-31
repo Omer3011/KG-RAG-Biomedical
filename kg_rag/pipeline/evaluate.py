@@ -33,6 +33,18 @@ from . import config as cfg
 from .strategies import parse_options
 
 
+# (mode, reference mode, question the comparison answers); fixed before the runs, the first two are primary
+CONTRASTS = [
+    (2, 5, "Do the hints add anything to the always-pick-an-option instruction?"),
+    (5, 0, "Does the always-pick-an-option instruction alone beat KG-RAG?"),
+    (6, 0, "Do the hints alone beat KG-RAG?"),
+    (2, 6, "Does the instruction add anything to the hints?"),
+    (7, 2, "Does option-aware retrieval help with natural-language context and priors?"),
+    (7, 4, "Is natural-language context better than JSON with option-aware retrieval?"),
+    (0, 8, "Does KG context help at all?"),
+]
+
+
 def strict_is_correct(correct: str, llm_answer) -> bool:
     """Exact copy of the assignment's evaluate_gemini.py rule."""
     try:
@@ -141,6 +153,7 @@ def evaluate(results_dir: Path) -> dict:
             "strict_accuracy": round(100 * df.strict_correct.mean(), 2),
             "robust_accuracy": round(100 * k / n, 2),
             "robust_ci95": [round(100 * x, 1) for x in wilson(k, n)],
+            "abstained": int(df.parsed_answer.str.match(r"none|null$", case=False, na=False).sum()),  # "None"-type replies
             "unparseable": int(df.parsed_answer.isna().sum()),
             "errors": int((df.llm_answer == "Error").sum()),
         }
@@ -153,6 +166,30 @@ def evaluate(results_dir: Path) -> dict:
             row["pair_level_p_vs_baseline"] = round(sign_flip_p(diffs.tolist(), pair_keys(df.question)), 4)
         summary[mode] = row
     return summary
+
+
+def contrasts(results_dir: Path) -> list[dict]:
+    """Paired comparisons of the follow-up experiment, for the modes that have been run."""
+    outputs = find_outputs(results_dir)
+    scored = {m: score_file(p) for m, p in outputs.items()}
+    rows = []
+    for mode, ref, question in CONTRASTS:
+        if mode not in scored or ref not in scored or list(scored[mode].question) != list(scored[ref].question):
+            continue
+        diffs = scored[mode].robust_correct.astype(int) - scored[ref].robust_correct.astype(int)
+        rows.append({
+            "mode": mode, "reference": ref, "question": question,
+            "delta": round(100 * diffs.mean(), 2), "wins": int((diffs > 0).sum()), "losses": int((diffs < 0).sum()),
+            "pair_level_p": round(sign_flip_p(diffs.tolist(), pair_keys(scored[mode].question)), 4),
+        })
+    return rows
+
+
+def contrasts_markdown(rows: list[dict]) -> str:
+    lines = ["| Question | Modes | Δ | Wins / losses | Pair-level p |", "|---|---|---|---|---|"]
+    lines += [f"| {r['question']} | {r['mode']} vs {r['reference']} | {r['delta']:+.1f} | "
+              f"{r['wins']} / {r['losses']} | {r['pair_level_p']} |" for r in rows]
+    return "\n".join(lines)
 
 
 def to_markdown(summary: dict) -> str:
@@ -183,6 +220,10 @@ def main(argv=None):
     table = to_markdown(summary)
     (results_dir / "results_table.md").write_text(table + "\n", encoding="utf-8")
     print(table)
+    rows = contrasts(results_dir)
+    if rows:
+        (results_dir / "contrasts.md").write_text(contrasts_markdown(rows) + "\n", encoding="utf-8")
+        print("\n" + contrasts_markdown(rows))
 
 
 if __name__ == "__main__":

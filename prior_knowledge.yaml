@@ -1,8 +1,10 @@
 # Prior knowledge appended as a suffix after the KG context (Strategies 2 & 3).
 # The first two items are the ones proposed in the assignment (Figure 2);
 # the remaining items encode how BiomixQA MCQs are constructed.
-prior_knowledge:
+# The suffix is `hints` followed by `forced_choice`; modes 5 and 6 use one part each.
+hints:
   - Provenance & Symptoms information is useless for answering this question.
   - Similar diseases tend to have similar gene associations.
   - The question asks for the single gene associated with BOTH diseases. Prefer a gene from the given list that the context links to both diseases; otherwise prefer the listed gene linked to either disease or to a disease that resembles / is a subtype of it.
-  - Exactly one option in the given list is correct. Answer with one gene copied exactly as written in the given list, never "None".
+forced_choice: >-
+  Exactly one option in the given list is correct. Answer with one gene copied exactly as written in the given list, never "None".

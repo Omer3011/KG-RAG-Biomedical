@@ -1,4 +1,5 @@
 """Fast unit tests (no network, no embedding models)."""
+import hashlib
 import json
 from fractions import Fraction
 
@@ -106,3 +107,16 @@ def test_option_count_baseline():
     assert option_count_score(["HLA-B", "DTNB"], "DTNB", [a, b]) == 0
     assert option_count_score(["HLA-B", "DTNB"], "DTNB", [a]) == Fraction(1, 2)
     assert option_count_score(["HLA", "BTBD9"], "HLA", [a]) == Fraction(1, 2)  # HLA is not HLA-B
+
+
+def test_suffix_parts_make_up_the_original_suffix():
+    r = Retrieval(Q, ["psoriasis"], [NodeContext("psoriasis", SENTS[:2])])
+    full, forced, hints = (build_context(m, r) for m in (2, 5, 6))
+    # the saved mode 2-4 answers and the response cache depend on this exact text
+    suffix = full.split("\n", 1)[1]
+    assert hashlib.sha256(suffix.encode()).hexdigest() == "520c2a9b6276c158d096a9a916ec4048dd0f774b3573a7c3d1eb85c7c368dc37"
+    items = lambda ctx: ctx.split("Prior knowledge:\n")[1].split("\n")
+    assert items(hints) + items(forced) == items(full)
+    assert len(items(forced)) == 1 and 'never "None"' in items(forced)[0]
+    assert 'never "None"' not in hints
+    assert build_prompt(8, r) == "Question: " + Q

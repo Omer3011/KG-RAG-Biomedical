@@ -30,8 +30,9 @@ def system_prompts() -> dict:
 
 
 @lru_cache(maxsize=None)
-def prior_knowledge() -> list[str]:
-    return _load_yaml(config().get("PRIOR_KNOWLEDGE_PATH", "prior_knowledge.yaml"))["prior_knowledge"]
+def prior_knowledge() -> dict:
+    """``{"hints": [...], "forced_choice": "..."}``"""
+    return _load_yaml(config().get("PRIOR_KNOWLEDGE_PATH", "prior_knowledge.yaml"))
 
 
 def path(key: str) -> Path:

@@ -8,6 +8,9 @@ Examples
     python -m kg_rag.pipeline.run_mcq                    # modes 0-3, all 306 questions
     python -m kg_rag.pipeline.run_mcq --modes 0 4 --limit 20
     python -m kg_rag.pipeline.run_mcq --gold-entities    # skip LLM entity extraction (ablation)
+
+    # suffix experiment on exactly the facts of a saved mode 0 run; check it first without an API key
+    python -m kg_rag.pipeline.run_mcq --modes 5 6 7 8 --entities-from <mode 0 csv> --dry-run
 """
 from __future__ import annotations
 
@@ -21,29 +24,54 @@ from pathlib import Path
 import pandas as pd
 from tqdm import tqdm
 
-from . import MODES
+from . import MODES, NO_CONTEXT_MODE, OPTION_AWARE_MODES
 from . import config as cfg
 from .evaluate import main as evaluate_main
 from .llm import FatalAPIError, QuotaExhausted
 from .retrieval import KGRetriever, Retrieval
-from .strategies import build_prompt, option_aware, parse_options
+from .strategies import build_prompt, option_aware, parse_options, system_prompt
 
 
 def answer_in_context(prompt: str, answer: str) -> bool:
     """Does the retrieved context mention the gold answer at all? (retrieval recall)"""
-    context = prompt.split("\nQuestion: ")[0]
+    context = prompt.rpartition("\nQuestion: ")[0]  # empty for the no-context mode
     return re.search(rf"(?<![\w-]){re.escape(answer)}(?![\w-])", context) is not None
 
 
+class DryRunLLM:
+    """Stands in for Gemini in ``--dry-run``: prompts are built, nothing is sent."""
+
+    def __init__(self, model: str | None = None):
+        self.model = model or cfg.config()["GEMINI_MODEL"]
+
+
+def saved_entities(saved: pd.DataFrame, questions: pd.DataFrame) -> list[list[str] | None]:
+    by_question = dict(zip(saved.question, saved.extracted_entities))
+    absent = sum(q not in by_question for q in questions.text)
+    if absent:
+        raise SystemExit(f"--entities-from: {absent} of {len(questions)} questions are not in that file")
+    return [json.loads(by_question[q]) for q in questions.text]
+
+
+def retrieval_drift(saved: pd.DataFrame, retrievals: list[Retrieval]) -> int:
+    """Questions whose rebuilt mode 0 prompt differs from the saved run (matched nodes or prompt length)."""
+    rows = {r.question: r for r in saved.itertuples()}
+    return sum(
+        json.loads(rows[r.question].matched_nodes) != [n.node for n in r.nodes]
+        or rows[r.question].prompt_chars != len(build_prompt(0, r))
+        for r in retrievals
+    )
+
+
 def run(modes: list[int], llm, limit: int | None = None, workers: int = 8, gold_entities: bool = False,
-        out_dir: Path | None = None) -> dict[int, Path]:
+        out_dir: Path | None = None, entities_from: Path | None = None, dry_run: bool = False) -> dict[int, Path]:
     questions = pd.read_csv(cfg.path("MCQ_PATH"))
     if limit:
         questions = questions.head(limit)
     out_dir = out_dir or cfg.path("SAVE_RESULTS_PATH")
     out_dir.mkdir(parents=True, exist_ok=True)
+    saved = pd.read_csv(entities_from, keep_default_na=False) if entities_from else None
     retriever = KGRetriever()
-    system_prompt = cfg.system_prompts()["MCQ_QUESTION"]
     start = time.time()
 
     def stop_for_quota(stage: str, done: int, total: int) -> dict:
@@ -63,6 +91,8 @@ def run(modes: list[int], llm, limit: int | None = None, workers: int = 8, gold_
 
     if gold_entities:
         entities = [[r.disease_1, r.disease_2] for r in questions.itertuples()]
+    elif saved is not None:
+        entities = saved_entities(saved, questions)
     else:
         try:
             with ThreadPoolExecutor(workers) as pool:
@@ -79,21 +109,31 @@ def run(modes: list[int], llm, limit: int | None = None, workers: int = 8, gold_
         for q, e in tqdm(list(zip(questions.text, entities)), desc="KG retrieval")
     ]
 
+    if saved is not None:
+        drift = retrieval_drift(saved, retrievals)
+        print(f"rebuilt mode 0 prompts vs {Path(entities_from).name}: {len(retrievals) - drift} match, {drift} differ"
+              + (" - WARNING: new modes would not see the same facts as the saved ones" if drift else ""))
+
     # 3) build prompts for every (question, mode) and query the LLM in parallel
     jobs = []
     for i, ret in enumerate(retrievals):
         for mode in modes:
-            r = option_aware(ret, retriever, parse_options(ret.question)) if mode == 4 else ret
+            r = option_aware(ret, retriever, parse_options(ret.question)) if mode in OPTION_AWARE_MODES else ret
             jobs.append((i, mode, build_prompt(mode, r)))
-    # required modes (0-3) first, so a limited daily quota finishes them before the extra mode 4
-    jobs.sort(key=lambda j: (j[1] == 4, j[0], j[1]))
-    cached = sum(llm.is_cached(p, system_prompt) for _, _, p in jobs) if hasattr(llm, "is_cached") else 0
+    # required modes (0-3) first, so a limited daily quota finishes them before the extra modes
+    jobs.sort(key=lambda j: (j[1] > 3, j[0], j[1]))
+    cached = sum(llm.is_cached(p, system_prompt(m)) for _, m, p in jobs) if hasattr(llm, "is_cached") else 0
     print(f"{len(jobs)} answer prompts, {cached} already cached, {len(jobs) - cached} API calls needed")
+    if dry_run:
+        for mode in modes:
+            sizes = [len(p) for _, m, p in jobs if m == mode]
+            print(f"mode {mode} ({MODES[mode]}): {len(sizes)} prompts, {sum(sizes) / len(sizes):.0f} characters on average")
+        return {}
 
     def answer(job):
-        _, _, prompt = job
+        _, mode, prompt = job
         try:
-            return llm.generate(prompt, system_prompt)
+            return llm.generate(prompt, system_prompt(mode))
         except QuotaExhausted:
             return None
         except FatalAPIError:
@@ -147,19 +187,31 @@ def _main(argv=None):
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--rpm", type=float, default=None, help="requests/minute cap (default: GEMINI_RPM)")
     ap.add_argument("--gold-entities", action="store_true", help="use the dataset's gold disease names")
+    ap.add_argument("--entities-from", type=Path, default=None, metavar="CSV",
+                    help="reuse the disease names saved in an earlier mode 0 CSV instead of extracting them again")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="build and check the prompts, then stop (no API key; needs --entities-from or --gold-entities)")
     ap.add_argument("--free-tier", action="store_true",
                     help="pace for a free Gemini key (8 req/min, 2 workers); stops cleanly when the daily "
                          "quota runs out - rerun the same command later to resume from the cache")
     ap.add_argument("--out-dir", type=Path, default=None)
     ap.add_argument("--no-eval", action="store_true")
     args = ap.parse_args(argv)
+    if args.gold_entities and args.entities_from:
+        ap.error("--gold-entities and --entities-from are mutually exclusive")
+    if args.dry_run:
+        if not (args.gold_entities or args.entities_from):
+            ap.error("--dry-run needs --entities-from or --gold-entities")
+        run(args.modes, DryRunLLM(args.model), args.limit, args.workers, args.gold_entities, args.out_dir,
+            args.entities_from, dry_run=True)
+        return
     if args.free_tier:
         args.rpm = args.rpm or 8
         args.workers = min(args.workers, 2)
 
     from .llm import GeminiLLM
     llm = GeminiLLM(model=args.model, rpm=args.rpm)
-    files = run(args.modes, llm, args.limit, args.workers, args.gold_entities, args.out_dir)
+    files = run(args.modes, llm, args.limit, args.workers, args.gold_entities, args.out_dir, args.entities_from)
     if not files:
         raise SystemExit(2)
     if not args.no_eval:

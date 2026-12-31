@@ -24,7 +24,8 @@ from kg_rag.pipeline.evaluate import to_markdown  # noqa: E402
 RESULTS = ROOT / "data" / "assignment_results"
 REPORT = ROOT / "report"
 LABELS = {0: "KG-RAG (baseline)", 1: "I. JSON context", 2: "II. Prior knowledge",
-          3: "III. JSON + prior", 4: "Option-aware + III (extra)"}
+          3: "III. JSON + prior", 4: "Option-aware + III (extra)",
+          5: "Always-pick instruction only", 6: "Hints only", 7: "Option-aware + II", 8: "No context"}
 INK, INK2, GRID, BLUE, GRAY = "#0b0b0b", "#52514e", "#e4e3df", "#2a78d6", "#a3a29b"
 
 

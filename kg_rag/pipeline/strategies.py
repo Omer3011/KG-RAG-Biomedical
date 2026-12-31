@@ -2,13 +2,15 @@
 
 All strategies receive the *same* retrieved KG facts and differ only in how
 they are presented to the LLM, so accuracy differences are attributable to
-the presentation alone (mode 4 additionally changes retrieval).
+the presentation alone (modes 4 and 7 additionally change retrieval, and mode
+8 is a control without any context).
 """
 from __future__ import annotations
 
 import json
 import re
 
+from . import NO_CONTEXT_MODE
 from . import config as cfg
 from .kg_parse import parse_sentence, section_of
 from .retrieval import KGRetriever, NodeContext, Retrieval
@@ -61,8 +63,10 @@ def jsonize(sentences: list[str]) -> dict:
     return structured
 
 
-def prior_knowledge_suffix() -> str:
-    return "Prior knowledge:\n" + "\n".join(f"- {item}" for item in cfg.prior_knowledge())
+def prior_knowledge_suffix(hints: bool = True, forced_choice: bool = True) -> str:
+    prior = cfg.prior_knowledge()
+    items = (prior["hints"] if hints else []) + ([prior["forced_choice"]] if forced_choice else [])
+    return "Prior knowledge:\n" + "\n".join(f"- {item}" for item in items)
 
 
 def build_context(mode: int, retrieval: Retrieval) -> str:
@@ -70,15 +74,19 @@ def build_context(mode: int, retrieval: Retrieval) -> str:
         return retrieval.as_text()
     if mode == 1:
         return json.dumps(jsonize(retrieval.sentences()), indent=2, ensure_ascii=False)
-    if mode == 2:
+    if mode in (2, 7):
         return retrieval.as_text() + "\n" + prior_knowledge_suffix()
+    if mode == 5:
+        return retrieval.as_text() + "\n" + prior_knowledge_suffix(hints=False)
+    if mode == 6:
+        return retrieval.as_text() + "\n" + prior_knowledge_suffix(forced_choice=False)
     if mode in (3, 4):
         return json.dumps(jsonize(retrieval.sentences()), indent=2, ensure_ascii=False) + "\n" + prior_knowledge_suffix()
     raise ValueError(f"unknown mode {mode}")
 
 
 def option_aware(retrieval: Retrieval, retriever: KGRetriever, options: list[str]) -> Retrieval:
-    """Mode 4: add every fact of the matched nodes that mentions a candidate answer.
+    """Modes 4 and 7: add every fact of the matched nodes that mentions a candidate answer.
 
     KG-RAG prunes context by similarity to the *whole question*, which often
     drops the one fact that matters ("Disease X associates Gene <answer>").
@@ -92,6 +100,13 @@ def option_aware(retrieval: Retrieval, retriever: KGRetriever, options: list[str
     return Retrieval(retrieval.question, retrieval.entities, nodes)
 
 
+def system_prompt(mode: int) -> str:
+    # both prompts are the original repo's; the second one does not refer to a context
+    return cfg.system_prompts()["MCQ_QUESTION_PROMPT_BASED" if mode == NO_CONTEXT_MODE else "MCQ_QUESTION"]
+
+
 def build_prompt(mode: int, retrieval: Retrieval) -> str:
+    if mode == NO_CONTEXT_MODE:
+        return "Question: " + retrieval.question
     # Same "Context: ... Question: ..." template as the original run_mcq_qa.py
     return "Context: " + build_context(mode, retrieval) + "\n" + "Question: " + retrieval.question

@@ -46,7 +46,7 @@ between modes 0–3 come only from presentation.
 ## 3. Implementation
 
 The starter code pins 2023-era LangChain/Chroma/OpenAI packages that do not install on current Python, so we ported
-the pipeline to a small tested package (`kg_rag/pipeline`, 19 unit tests). The port uses the same embedding models,
+the pipeline to a small tested package (`kg_rag/pipeline`, with unit tests). The port uses the same embedding models,
 thresholds and ranking. Chroma is replaced by an equivalent in-memory cosine search; the embeddings are unit-norm, so
 L2 and cosine give the same ranking. The vector index is built from the CSV, so the repository's pickle file is never
 loaded. Every Gemini response is cached in SQLite and every node's sentence embeddings are cached on disk. A paced,

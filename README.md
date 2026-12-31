@@ -1,5 +1,7 @@
 # KG-RAG++: Knowledge-Graph RAG for Biomedical Question Answering
 
+[![tests](https://github.com/Omer3011/KG-RAG-Biomedical/actions/workflows/tests.yml/badge.svg)](https://github.com/Omer3011/KG-RAG-Biomedical/actions/workflows/tests.yml)
+
 Reproduction and extension of **KG-RAG** ([Soman et al., 2024](https://arxiv.org/abs/2311.17330)) on the
 [BiomixQA](https://huggingface.co/datasets/kg-rag/BiomixQA) multiple-choice benchmark with Google Gemini, done for the
 ELL881/AIL821 *Large Language Models* course at IIT Delhi (Sem-I 2024-25).
@@ -54,6 +56,33 @@ question ─► (1) disease NER (Gemini, JSON) ─► (2) match to SPOKE disease
 All modes share **one retrieval per question**, so differences between modes 0–3 come only from how the context is
 presented.
 
+## Follow-up experiment: what in the suffix helps?
+
+*Implemented and tested, not run yet, so there are no results for modes 5–8.*
+
+Mode 2 gains 4.6 points, but its suffix mixes biomedical hints with the instruction to always pick one of the listed
+options. These modes separate the two and fill two other gaps:
+
+| Mode | Strategy | What it tests |
+|---|---|---|
+| 5 | Mode 0 + only the always-pick-an-option instruction | Is the gain just the model no longer answering "None"? |
+| 6 | Mode 0 + only the other three hints | Do the hints help by themselves? |
+| 7 | Option-aware retrieval + mode 2 | The two best ideas combined, without JSON |
+| 8 | No context, question only | How much the model already knows |
+
+Two comparisons are primary, chosen before running: mode 2 vs 5 and mode 5 vs 0. The rest are exploratory.
+The split is not perfectly clean: the third hint also nudges the model towards a listed gene, so a gain in mode 6 would
+need a closer look.
+`--entities-from` reuses the disease names of the saved mode 0 run and checks that the rebuilt prompts match it, so
+the new modes see the same facts. Check first with `--dry-run` (no API key), then drop that flag:
+
+```powershell
+python -m kg_rag.pipeline.run_mcq --modes 5 6 7 8 --entities-from data/assignment_results/gemini_3.5_flash_lite_kg_rag_based_mcq_0.csv --dry-run
+```
+
+The run needs 1,224 Gemini calls (add `--free-tier` for a free key). It writes one CSV per mode, updates the metrics and
+saves the comparisons to `data/assignment_results/contrasts.md`.
+
 ## Engineering notes
 
 - **Faithful port, lighter stack.** [`kg_rag/pipeline/retrieval.py`](kg_rag/pipeline/retrieval.py) uses the same
@@ -73,6 +102,8 @@ presented.
 - **Safety.** The vector index is rebuilt from the CSV instead of unpickling the repository's `.pickle` file.
 - **Tests.** `pytest` covers the triple parser, JSON structuring, prompt construction, entity-response parsing, both
   evaluators, the confidence intervals, the pair-level test and the option-count baseline. The tests need no network or GPU.
+  GitHub Actions runs them on Python 3.10 and 3.12, and checks that the committed metrics still follow from the saved
+  model outputs.
 
 ## Repository layout
 
@@ -80,7 +111,7 @@ presented.
 kg_rag/pipeline/            ← this project's code
   retrieval.py              entity extraction, node matching, prompt-aware pruning
   kg_parse.py               KG sentence → typed triple parser
-  strategies.py             modes 0–4 context builders
+  strategies.py             modes 0–8 context builders
   llm.py                    Gemini client: cache, rate limit, retries
   evaluate.py               strict + robust accuracy, Wilson CI, McNemar, pair-level test
   baseline.py               option-count baseline and retrieval-ceiling breakdown (no API key)
