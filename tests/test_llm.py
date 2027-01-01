@@ -1,4 +1,5 @@
 """Cache, retry and daily-quota behaviour of GeminiLLM, using a fake client (no network)."""
+import httpx
 import pytest
 
 from kg_rag.pipeline import llm as llm_mod
@@ -67,3 +68,13 @@ def test_rate_limiter_spacing(monkeypatch):
     lim = RateLimiter(rpm=6)  # one call every 10 s
     lim.wait(); lim.wait(); lim.wait()
     assert slept == [10.0, 20.0]
+
+
+@pytest.mark.parametrize("error", [
+    httpx.ConnectError("getaddrinfo failed"),
+    httpx.RemoteProtocolError("Server disconnected without sending a response."),
+])
+def test_network_drop_is_retried(tmp_path, error):
+    llm = make_llm(tmp_path, [error, "ok"])
+    assert llm.generate("p", "s") == "ok"
+    assert llm.client.models.calls == 2

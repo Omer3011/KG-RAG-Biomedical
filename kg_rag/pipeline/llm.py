@@ -16,6 +16,7 @@ import time
 from pathlib import Path
 from typing import Protocol
 
+import httpx
 from tenacity import retry, retry_if_exception, stop_after_attempt, wait_random_exponential
 
 from . import config as cfg
@@ -84,7 +85,9 @@ def _is_retryable(exc: BaseException) -> bool:
     if isinstance(exc, (QuotaExhausted, FatalAPIError)):
         return False
     code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
-    return code in (429, 500, 502, 503, 504) or isinstance(exc, (TimeoutError, ConnectionError))
+    # the SDK raises httpx errors, which do not inherit from the built-in ConnectionError/TimeoutError
+    return code in (429, 500, 502, 503, 504) or isinstance(
+        exc, (TimeoutError, ConnectionError, httpx.TransportError))
 
 
 class GeminiLLM:

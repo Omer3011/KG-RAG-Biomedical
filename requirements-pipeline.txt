@@ -1,6 +1,7 @@
 # Minimal, Python 3.10-3.12 compatible dependencies for kg_rag/pipeline
 # (the original requirements.txt pins 2023-era langchain/chromadb and is kept for reference)
 google-genai>=1.0
+httpx>=0.27
 sentence-transformers>=2.7
 torch>=2.1
 pandas>=2.0
